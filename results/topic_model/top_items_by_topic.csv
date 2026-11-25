@@ -1,0 +1,51 @@
+topic_id,topic_facet,rank,prob,item,axial_codes
+0,Pop life & keeping up,1,0.9985795021057129,Rebecca Black - Sugar Water Cyanide,"Hedonic Coping: Partying & Substances as Escape; Love as Damage: Longing, Abandonment & Power Exchange; Music as Lover & Lifeline"
+0,Pop life & keeping up,2,0.9980447292327881,8485 - G.I.R.L.,"Screen-Mediated Selves: Living, Loving & Performing Online"
+0,Pop life & keeping up,3,0.9979967474937439,ericdoa - 2008,"Genre Trespassing: Borrowing Rap Flex & Emo/Rock Personas; Love as Damage: Longing, Abandonment & Power Exchange"
+0,Pop life & keeping up,4,0.9978936910629272,Frost Children - Falling,"Love as Damage: Longing, Abandonment & Power Exchange; Self-Erasure: Self-Destruction & Dissociation"
+0,Pop life & keeping up,5,0.9973474144935608,Danny L Harle - Starlight,"Love as Damage: Longing, Abandonment & Power Exchange"
+1,Punches & promises,1,0.9974358081817627,Rakky Ripper - ZIP,Weaponized Excess: Sexual Bravado & Violent Threat; Genre Trespassing: Borrowing Rap Flex & Emo/Rock Personas
+1,Punches & promises,2,0.996975302696228,Sophie Powers - klepto (with Lexie Liu),"Screen-Mediated Selves: Living, Loving & Performing Online; Genre Trespassing: Borrowing Rap Flex & Emo/Rock Personas; Weaponized Excess: Sexual Bravado & Violent Threat; Music as Lover & Lifeline"
+1,Punches & promises,3,0.9968625903129578,KidSnorlax - leaking black glitter,Weaponized Excess: Sexual Bravado & Violent Threat; Self-Erasure: Self-Destruction & Dissociation; Genre Trespassing: Borrowing Rap Flex & Emo/Rock Personas
+1,Punches & promises,4,0.9963532090187073,Namasenda - ☆ (feat. Oklou),"Self-Erasure: Self-Destruction & Dissociation; Screen-Mediated Selves: Living, Loving & Performing Online; Hedonic Coping: Partying & Substances as Escape"
+1,Punches & promises,5,0.9961000084877014,six impala - 6FINGERDEATHPUNCH,Weaponized Excess: Sexual Bravado & Violent Threat; Genre Trespassing: Borrowing Rap Flex & Emo/Rock Personas
+2,Night & time,1,0.9981583952903748,Sueco - Sober/Hungover (feat. Arizona Zervas),"Hedonic Coping: Partying & Substances as Escape; Self-Erasure: Self-Destruction & Dissociation; Love as Damage: Longing, Abandonment & Power Exchange"
+2,Night & time,2,0.998090386390686,gupi - Modest,"Self-Erasure: Self-Destruction & Dissociation; Hedonic Coping: Partying & Substances as Escape; Screen-Mediated Selves: Living, Loving & Performing Online; Queer Self-Fashioning: Desiring, Gender-Bending & Reinventing the Self; Love as Damage: Longing, Abandonment & Power Exchange"
+2,Night & time,3,0.9978959560394287,XTINA GG - Eyes On The Screen,"Screen-Mediated Selves: Living, Loving & Performing Online; Love as Damage: Longing, Abandonment & Power Exchange"
+2,Night & time,4,0.9978521466255188,That Kid - Dial Tone,"Screen-Mediated Selves: Living, Loving & Performing Online; Weaponized Excess: Sexual Bravado & Violent Threat; Love as Damage: Longing, Abandonment & Power Exchange; Queer Self-Fashioning: Desiring, Gender-Bending & Reinventing the Self"
+2,Night & time,5,0.9978371262550354,CAKE POP - Almost Famous,"Screen-Mediated Selves: Living, Loving & Performing Online; Hedonic Coping: Partying & Substances as Escape"
+3,Thinking & dancing (French-mixed),1,0.9977860450744629,Chase Icon - Illegally Blonde,"Genre Trespassing: Borrowing Rap Flex & Emo/Rock Personas; Weaponized Excess: Sexual Bravado & Violent Threat; Citational Play: Nostalgia, Pop Culture & Scene In-Jokes"
+3,Thinking & dancing (French-mixed),2,0.9973721504211426,stxlkin - bleed,"Love as Damage: Longing, Abandonment & Power Exchange; Self-Erasure: Self-Destruction & Dissociation"
+3,Thinking & dancing (French-mixed),3,0.9973305463790894,gupi - False Awakening,"Self-Erasure: Self-Destruction & Dissociation; Love as Damage: Longing, Abandonment & Power Exchange"
+3,Thinking & dancing (French-mixed),4,0.9971258044242859,Slayyyter - $T. LOSER,"Love as Damage: Longing, Abandonment & Power Exchange; Genre Trespassing: Borrowing Rap Flex & Emo/Rock Personas; Self-Erasure: Self-Destruction & Dissociation"
+3,Thinking & dancing (French-mixed),5,0.9964994192123413,blackwinterwells - darkkmagician,"Self-Erasure: Self-Destruction & Dissociation; Citational Play: Nostalgia, Pop Culture & Scene In-Jokes"
+4,Party & profanity,1,0.998723566532135,Charli xcx - party 4 u,"Hedonic Coping: Partying & Substances as Escape; Love as Damage: Longing, Abandonment & Power Exchange"
+4,Party & profanity,2,0.9975008964538574,tsubi club - ( ╥﹏╥ ),"Self-Erasure: Self-Destruction & Dissociation; Love as Damage: Longing, Abandonment & Power Exchange"
+4,Party & profanity,3,0.9969791173934937,CAKE POP - Black Rum feat. Lewis Grant & Ravenna Golden,"Citational Play: Nostalgia, Pop Culture & Scene In-Jokes; Hedonic Coping: Partying & Substances as Escape; Self-Erasure: Self-Destruction & Dissociation"
+4,Party & profanity,4,0.9969791173934937,CAKE POP - Black Rum,"Citational Play: Nostalgia, Pop Culture & Scene In-Jokes; Hedonic Coping: Partying & Substances as Escape; Self-Erasure: Self-Destruction & Dissociation"
+4,Party & profanity,5,0.996796727180481,Cortisa Star - Fun,Weaponized Excess: Sexual Bravado & Violent Threat; Hedonic Coping: Partying & Substances as Escape; Genre Trespassing: Borrowing Rap Flex & Emo/Rock Personas
+5,Loneliness & wanting,1,0.9974484443664551,Sophie - BIPP,"Weaponized Excess: Sexual Bravado & Violent Threat; Love as Damage: Longing, Abandonment & Power Exchange"
+5,Loneliness & wanting,2,0.9974073767662048,Odetari - GOOD LOYAL THOTS,"Weaponized Excess: Sexual Bravado & Violent Threat; Queer Self-Fashioning: Desiring, Gender-Bending & Reinventing the Self; Hedonic Coping: Partying & Substances as Escape; Genre Trespassing: Borrowing Rap Flex & Emo/Rock Personas"
+5,Loneliness & wanting,3,0.9973433017730713,Dorian Electra - Man to Man,"Queer Self-Fashioning: Desiring, Gender-Bending & Reinventing the Self; Weaponized Excess: Sexual Bravado & Violent Threat"
+5,Loneliness & wanting,4,0.9973213076591492,Sophie - Immaterial,"Queer Self-Fashioning: Desiring, Gender-Bending & Reinventing the Self"
+5,Loneliness & wanting,5,0.9973212480545044,NOT THE MAIN CHARACTERS - I Hate Every1,"Self-Erasure: Self-Destruction & Dissociation; Screen-Mediated Selves: Living, Loving & Performing Online"
+6,Baby & crazy,1,0.9977613687515259,STYXVII - CHOKING!!!,Self-Erasure: Self-Destruction & Dissociation
+6,Baby & crazy,2,0.9977313876152039,Ennaria - Show Off,Genre Trespassing: Borrowing Rap Flex & Emo/Rock Personas; Weaponized Excess: Sexual Bravado & Violent Threat
+6,Baby & crazy,3,0.9973807334899902,siouxxie sixxsta - masquerade,"Queer Self-Fashioning: Desiring, Gender-Bending & Reinventing the Self; Weaponized Excess: Sexual Bravado & Violent Threat; Hedonic Coping: Partying & Substances as Escape; Genre Trespassing: Borrowing Rap Flex & Emo/Rock Personas"
+6,Baby & crazy,4,0.9971849918365479,Kid Trash - PALM ANGELS,"Love as Damage: Longing, Abandonment & Power Exchange; Hedonic Coping: Partying & Substances as Escape"
+6,Baby & crazy,5,0.9969844222068787,Rebzyyx - all I want is you,"Love as Damage: Longing, Abandonment & Power Exchange; Self-Erasure: Self-Destruction & Dissociation"
+7,Love & falling,1,0.9982901215553284,Ennaria - Monstarrr,"Weaponized Excess: Sexual Bravado & Violent Threat; Citational Play: Nostalgia, Pop Culture & Scene In-Jokes; Screen-Mediated Selves: Living, Loving & Performing Online; Genre Trespassing: Borrowing Rap Flex & Emo/Rock Personas"
+7,Love & falling,2,0.9976973533630371,Cortisa Star - Bad ASF,Weaponized Excess: Sexual Bravado & Violent Threat; Genre Trespassing: Borrowing Rap Flex & Emo/Rock Personas
+7,Love & falling,3,0.9974642395973206,ADÉLA - Superscar,"Love as Damage: Longing, Abandonment & Power Exchange; Weaponized Excess: Sexual Bravado & Violent Threat; Screen-Mediated Selves: Living, Loving & Performing Online"
+7,Love & falling,4,0.9963980913162231,Jigitz - tell you straight,"Love as Damage: Longing, Abandonment & Power Exchange"
+7,Love & falling,5,0.9963979125022888,Namasenda - Cola,"Queer Self-Fashioning: Desiring, Gender-Bending & Reinventing the Self; Love as Damage: Longing, Abandonment & Power Exchange; Weaponized Excess: Sexual Bravado & Violent Threat"
+8,Begging & hating,1,0.9986414909362793,brakence - venus fly trap,"Love as Damage: Longing, Abandonment & Power Exchange; Self-Erasure: Self-Destruction & Dissociation"
+8,Begging & hating,2,0.9982232451438904,Tsu Nami - eye2eye,"Love as Damage: Longing, Abandonment & Power Exchange"
+8,Begging & hating,3,0.9977741837501526,XTINA GG - ADDICTED 2 YOU,"Love as Damage: Longing, Abandonment & Power Exchange; Weaponized Excess: Sexual Bravado & Violent Threat"
+8,Begging & hating,4,0.996911346912384,Vylet Pony - ANTONYMPH - 2009 N3WGR0UNDZ V3RS10N! >3<,"Queer Self-Fashioning: Desiring, Gender-Bending & Reinventing the Self; Screen-Mediated Selves: Living, Loving & Performing Online; Citational Play: Nostalgia, Pop Culture & Scene In-Jokes; Love as Damage: Longing, Abandonment & Power Exchange"
+8,Begging & hating,5,0.9964532852172852,Tsu Nami - Obsessed,"Love as Damage: Longing, Abandonment & Power Exchange; Queer Self-Fashioning: Desiring, Gender-Bending & Reinventing the Self; Weaponized Excess: Sexual Bravado & Violent Threat"
+9,Kill & bitch bravado,1,0.9983450770378113,STYXVII - DIVINE,"Self-Erasure: Self-Destruction & Dissociation; Love as Damage: Longing, Abandonment & Power Exchange"
+9,Kill & bitch bravado,2,0.9978264570236206,Alice Longyu Gao - LEGEND,Genre Trespassing: Borrowing Rap Flex & Emo/Rock Personas; Weaponized Excess: Sexual Bravado & Violent Threat
+9,Kill & bitch bravado,3,0.9973930716514587,Lieu - threat,"Weaponized Excess: Sexual Bravado & Violent Threat; Genre Trespassing: Borrowing Rap Flex & Emo/Rock Personas; Screen-Mediated Selves: Living, Loving & Performing Online"
+9,Kill & bitch bravado,4,0.9973105192184448,100 gecs - money machine,"Weaponized Excess: Sexual Bravado & Violent Threat; Genre Trespassing: Borrowing Rap Flex & Emo/Rock Personas; Queer Self-Fashioning: Desiring, Gender-Bending & Reinventing the Self"
+9,Kill & bitch bravado,5,0.9972890615463257,Shygirl - 4eva,"Weaponized Excess: Sexual Bravado & Violent Threat; Love as Damage: Longing, Abandonment & Power Exchange"
