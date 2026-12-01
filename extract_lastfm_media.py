@@ -14,7 +14,7 @@ BASE_URL = "https://ws.audioscrobbler.com/2.0/"
 CACHE_DIR = Path("lastfm_cache")
 # Last.fm's blank star, returned when it has no image.
 PLACEHOLDER_IMAGE = "2a96cbd8b46e442fc41c2b86b821562f"
-CODING_FIELDS = ("lyric_basis", "axial_codes", "queer_reading")
+CODING_FIELDS = ("lyric_basis", "axial_codes")
 # Topic facets that are not a cluster.
 NO_CLUSTER = {"mixed", "no usable text"}
 
@@ -71,6 +71,7 @@ def build_song(row, media, cluster):
     return {
         "track": row["track"],
         "artist": row["artist"],
+        "artist_rank": int(row["artist_rank"]),
         "lyrics": row["lyrics"],
         **{field: row[field] for field in CODING_FIELDS},
         "cluster": cluster,

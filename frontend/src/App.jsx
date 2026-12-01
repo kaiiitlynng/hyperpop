@@ -21,6 +21,19 @@ const PALETTE = [
 ]
 const TAG_COLOR = Object.fromEntries(ALL_TAGS.map((tag, i) => [tag, PALETTE[i]]))
 
+const SORTS = {
+  track: 'A–Z by song',
+  artist: 'A–Z by artist',
+  rank: 'Artist popularity',
+}
+const collator = new Intl.Collator(undefined, { sensitivity: 'base', numeric: true })
+// Ties keep collection order, so an artist's songs stay together in their original order.
+const COMPARE = {
+  track: (a, b) => collator.compare(a.track, b.track) || collator.compare(a.artist, b.artist),
+  artist: (a, b) => collator.compare(a.artist, b.artist) || collator.compare(a.track, b.track),
+  rank: (a, b) => a.artist_rank - b.artist_rank,
+}
+
 const themesOf = (song) => (song.axial_codes || '')
   .split(';')
   .map((code) => code.split(':')[0].trim().toLowerCase())
@@ -38,6 +51,9 @@ function App() {
   const [loadError, setLoadError] = useState('')
   const [selectedCodes, setSelectedCodes] = useState(() => new Set())
   const [selectedClusters, setSelectedClusters] = useState(() => new Set())
+  const [sortKey, setSortKey] = useState('track')
+  const [reversed, setReversed] = useState(false)
+  const sort = { key: sortKey, reversed, setKey: setSortKey, toggleReversed: () => setReversed((value) => !value) }
 
   useEffect(() => {
     fetch('/data/songs.json')
@@ -93,11 +109,11 @@ function App() {
   else if (!songs.length) content = <p className="status-message" role="status">Loading...</p>
   else if (song) {
     // Previous/next follow the grid as currently searched and filtered, if this track is in it.
-    const visible = visibleIndices(songs, query, selectedCodes, selectedClusters)
-    const order = visible.includes(trackIndex) ? visible : songs.map((_, index) => index)
+    const visible = visibleIndices(songs, query, selectedCodes, selectedClusters, sort)
+    const order = visible.includes(trackIndex) ? visible : visibleIndices(songs, '', new Set(), new Set(), sort)
     content = <TrackPage key={trackIndex} songs={songs} index={trackIndex} order={order} onNavigate={goTo} onSearch={search} onBack={() => goTo(null)} />
   }
-  else content = <IndexPage songs={songs} query={query} codes={selectedCodes} clusters={selectedClusters} onNavigate={goTo} />
+  else content = <IndexPage songs={songs} query={query} codes={selectedCodes} clusters={selectedClusters} sort={sort} onNavigate={goTo} />
 
   return (
     <>
@@ -191,26 +207,51 @@ function TagFilter({ title, groups, selected, onToggle }) {
 
 // Indices of the songs the grid shows, in grid order. Any selected code within a section matches;
 // both sections must match when both have selections.
-function visibleIndices(songs, query, codes, clusters) {
+function visibleIndices(songs, query, codes, clusters, sort) {
   const needle = query.trim().toLowerCase()
   return songs
     .map((song, index) => ({ song, index }))
     .filter(({ song }) => [song.track, song.artist, song.album].some((value) => value?.toLowerCase().includes(needle)))
     .filter(({ song }) => codes.size === 0 || themesOf(song).some((code) => codes.has(code)))
     .filter(({ song }) => clusters.size === 0 || clusters.has(song.cluster))
+    .sort((a, b) => (sort.reversed ? -1 : 1) * COMPARE[sort.key](a.song, b.song))
     .map(({ index }) => index)
 }
 
-function IndexPage({ songs, query, codes, clusters, onNavigate }) {
+function SortControl({ sort }) {
+  return (
+    <div className="sort">
+      <label htmlFor="sort-by" className="secondary">Sort by</label>
+      <select id="sort-by" value={sort.key} onChange={(event) => sort.setKey(event.target.value)}>
+        {Object.entries(SORTS).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+      </select>
+      <button
+        type="button"
+        className="sort-direction"
+        aria-label={sort.reversed ? 'Sorted in reverse; switch to normal order' : 'Sorted in normal order; reverse it'}
+        title="Reverse order"
+        aria-pressed={sort.reversed}
+        onClick={sort.toggleReversed}
+      >
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+          <path d="M4 2v11M1.5 10.5 4 13l2.5-2.5M12 14V3M9.5 5.5 12 3l2.5 2.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </button>
+    </div>
+  )
+}
+
+function IndexPage({ songs, query, codes, clusters, sort, onNavigate }) {
   const needle = query.trim().toLowerCase()
   const filtered = codes.size > 0 || clusters.size > 0
-  const matches = visibleIndices(songs, query, codes, clusters).map((index) => ({ song: songs[index], index }))
+  const matches = visibleIndices(songs, query, codes, clusters, sort).map((index) => ({ song: songs[index], index }))
 
   return (
     <>
       <div className="index-heading">
         <h1>{needle ? 'Search results' : filtered ? 'Filtered tracks' : 'All tracks'}</h1>
         <p className="secondary" role="status">{matches.length} {matches.length === 1 ? 'track' : 'tracks'}</p>
+        <SortControl sort={sort} />
       </div>
       {matches.length === 0 && (
         <p>{needle ? `No track, artist, or album matches “${query.trim()}”` : 'No tracks match'}{filtered ? ' with these filters.' : '.'}</p>
@@ -281,12 +322,6 @@ function TrackPage({ songs, index, order, onNavigate, onSearch, onBack }) {
         </dl>
         <TagSection title="my codes" tags={themesOf(song)} empty="Not coded." />
         <TagSection title="clusters" tags={song.cluster ? [song.cluster] : []} empty="No single cluster." />
-        {song.queer_reading && (
-          <div className="codes">
-            <h2 className="section-title">Queer reading</h2>
-            <p>{song.queer_reading}</p>
-          </div>
-        )}
       </section>
 
       <aside className="release-artist" aria-label={`More by ${song.artist}`}>
