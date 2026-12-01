@@ -3,6 +3,7 @@ import csv
 import hashlib
 import json
 import os
+import re
 import time
 import unicodedata
 from pathlib import Path
@@ -17,6 +18,9 @@ PLACEHOLDER_IMAGE = "2a96cbd8b46e442fc41c2b86b821562f"
 CODING_FIELDS = ("lyric_basis", "axial_codes")
 # Topic facets that are not a cluster.
 NO_CLUSTER = {"mixed", "no usable text"}
+# Pages of an artist's albums to search for a missing cover (artist.getTopAlbums).
+DISCOGRAPHY_PAGES = 3
+DISCOGRAPHY_PAGE_SIZE = 200
 
 
 def lastfm_request(api_key, method, **params):
@@ -50,6 +54,33 @@ def largest_image(images):
 
 def song_key(row):
     return tuple(unicodedata.normalize("NFC", row[field]).strip().casefold() for field in ("artist", "track"))
+
+
+def title_key(title):
+    """A title for matching: case- and accent-insensitive, without feature credits, brackets or punctuation."""
+    title = unicodedata.normalize("NFKC", title or "").casefold()
+    title = re.split(r"\s+[\(\[]?(?:feat\.?|ft\.?|featuring)\s", title)[0]
+    title = re.sub(r"[\(\[].*?[\)\]]", " ", title)
+    title = re.sub(r"\s*-\s*(?:single|ep)$", "", title.strip())
+    return " ".join(re.findall(r"\w+", title))
+
+
+def discography_cover(api_key, row, album_title):
+    """The cover of an album by the same artist whose name matches the track or its album, if one has a cover."""
+    wanted = {key for key in (title_key(row["track"]), title_key(album_title)) if key}
+    if not wanted:
+        return None
+    for page in range(1, DISCOGRAPHY_PAGES + 1):
+        data = lastfm_request(api_key, "artist.getTopAlbums", artist=row["artist"], limit=DISCOGRAPHY_PAGE_SIZE,
+                              page=page).get("topalbums", {})
+        albums = data.get("album", [])
+        for album in albums:
+            cover = largest_image(album.get("image", []))
+            if cover and title_key(album.get("name")) in wanted:
+                return {"album": album.get("name", ""), "cover_url": cover}
+        if page >= int(data.get("@attr", {}).get("totalPages", 1) or 1) or len(albums) < DISCOGRAPHY_PAGE_SIZE:
+            break
+    return None
 
 
 def fetch_media(api_key, row):
@@ -126,6 +157,18 @@ def main():
                 media = empty
             else:
                 print(f"[{index}/{len(rows)}] {row['artist']} - {row['track']}")
+        if not media.get("cover_url"):
+            try:
+                found = discography_cover(api_key, row, media.get("album", ""))
+            except (requests.RequestException, RuntimeError) as error:
+                detail = error if isinstance(error, RuntimeError) else type(error).__name__
+                print(f"no discography for {row['artist']}: {detail}")
+                found = None
+            if found:
+                media = {**media, "cover_url": found["cover_url"], "album": media.get("album") or found["album"]}
+                print(f"cover from discography: {row['artist']} - {row['track']} -> {found['album']}")
+            else:
+                print(f"still no cover: {row['artist']} - {row['track']}")
         songs.append(build_song(row, media, clusters.get(song_key(row), "")))
 
     output_path.parent.mkdir(parents=True, exist_ok=True)

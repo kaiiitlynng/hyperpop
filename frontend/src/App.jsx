@@ -326,7 +326,6 @@ function TrackPage({ songs, index, order, onNavigate, onSearch, onBack }) {
 
       <aside className="release-artist" aria-label={`More by ${song.artist}`}>
         <h2 className="section-title artist-name">{song.artist}</h2>
-        <p className="secondary"><AppLink href="/" onNavigate={() => onSearch('')}>Back to archive</AppLink></p>
         {moreTracks.length > 0 && (
           <div className="artist-tracks">
             <h2 className="section-title">More tracks</h2>

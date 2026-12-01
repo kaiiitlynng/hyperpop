@@ -225,7 +225,7 @@ button.tag[aria-pressed="true"]::before { content: "✓"; }
   .cover-links { margin: 0; padding: 0 16px; }
   .release-title { padding: 0; }
   .release-title p { line-height: 20px; }
-  .release-title a, .cover-links a, .release-artist .secondary a {
+  .release-title a, .cover-links a {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
