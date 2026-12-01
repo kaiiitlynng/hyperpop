@@ -1,0 +1,85 @@
+level,code,name,definition,rolls_up_to,context_rule,songs
+axial,Queer Self-Fashioning,"Queer Self-Fashioning: Desiring, Gender-Bending & Reinventing the Self","Songs where identity is made and remade: queer desire, gender play, personas, renaming and body change.",,,58
+axial,Music as Lifeline,Music as Lifeline: Music as Lover & Lifeline,"Songs where music itself is the love object, the intimacy or the rescue.",,,27
+axial,Genre Borrowing,"Genre Borrowing: Synthesizing Rap, Emo, Rock & Club Codes into Hyperpop","Songs that pull another genre's or scene's codes into hyperpop, showing the genre as a collage rather than a boundary.",,,48
+axial,Spectacle & Status,"Spectacle & Status: Flexing, Fame & Self-Mythology","Songs about being seen as great: boasts, legend-building, fame-seeking and performing for an audience.",,,80
+axial,Screen-Mediated Selves,"Screen-Mediated Selves: Living, Loving & Performing Online","Songs where phones, platforms, software and games are where life and love happen.",,,43
+axial,Love as Damage,"Love as Damage: Longing, Abandonment & Power Exchange","Songs where love hurts: longing, waiting, being left or betrayed, and losing or taking control.",,,143
+axial,Self-Erasure,Self-Erasure: Self-Destruction & Dissociation,"Songs about turning against or disappearing from the self: self-hatred, death wishes, numbness and escape.",,,99
+axial,Hedonic Coping,Hedonic Coping: Partying & Substances as Escape,"Songs where partying, drinking and drugs are how the speaker copes or celebrates.",,,78
+axial,Weaponized Excess,Weaponized Excess: Sexual Bravado & Violent Threat,Songs that turn sex and violence into displays of power.,,,78
+axial,Citational Play,"Citational Play: Nostalgia, Pop Culture & Scene In-Jokes","Songs built from references: childhood and old-web nostalgia, pop culture, and the scene's own names.",,,82
+focused,QD,Performing Queer Desire & Gender Play,"Lyrics that stage queer or trans desire, identity or gender play; includes ambiguous desire or gender-presentation lyrics when the artist publicly identifies as LGBTQ+ (see context rules).",Queer Self-Fashioning,,33
+focused,RM,Remaking / Unmaking the Self,"Renaming, personas, questioning identity, concealing the self, and wanting to alter, escape or dissolve the body.",Queer Self-Fashioning,,43
+focused,MU,Merging Love with Music & the Beat,"Music or the beat as lover, intimacy or lifeline; making, worshipping or being rescued by music.",Music as Lifeline,,27
+focused,GX,Borrowing Other Genres' Codes,"Lyrics that lift the vocabulary, imagery or posture of another genre or scene (rap, emo/scene, rock/metal, club/rave, J-pop/reggaeton and other language scenes) and fold it into hyperpop. It marks synthesis and borrowing, not that the song is a rap or rock song.",Genre Borrowing,,48
+focused,FX,Flexing & Self-Mythologizing,"Boasting about money, brands, coolness, victory or one's own legend; brushing off haters.",Spectacle & Status,,65
+focused,FM,Craving Fame & Being Watched,"Wanting fame, fans or the spotlight; being seen, idealized, copied or performed for.",Spectacle & Status,,21
+focused,SC,Loving & Living Through Screens,"Life, love and conflict lived through phones, platforms, software and games.",Screen-Mediated Selves,,43
+focused,PS,Partying & Getting High to Escape,"Partying, drinking and drug use as escape or celebration.",Hedonic Coping,,78
+focused,PN,"Pining, Waiting & Pleading","Longing for, waiting on, caring for or begging a love interest.",Love as Damage,,85
+focused,AB,Being Left & Grieving Love,"Being abandoned, cheated on or used; grieving, fighting through or moving on from a relationship.",Love as Damage,,54
+focused,CS,Surrendering & Seizing Control,"Power exchange in love: submitting, being consumed, or controlling a lover.",Love as Damage,,30
+focused,SD,Self-Destructing & Self-Loathing,"Self-hatred, self-harm, wanting death, and spiraling mental distress.",Self-Erasure,,72
+focused,DF,Dissociating & Escaping into Dreams,"Numbness, unreality and drift; escaping through dreams, fantasy, sleep, flight or prayer.",Self-Erasure,,36
+focused,TH,Threatening & Retaliating,"Threats, fights, weapons, revenge, taunts and crime.",Weaponized Excess,,55
+focused,SX,Sexualizing & Commodifying the Body,"Explicit sexuality, sexual boasts, and the body as product or weapon.",Weaponized Excess,,34
+focused,NO,Mining Childhood & Nostalgia,"Childhood, school, family, and nostalgia for 2000s–2010s web and gadget culture.",Citational Play,,33
+focused,PC,Citing Pop & Internet Culture,"References to celebrities, film, TV, anime, games and memes outside the hyperpop scene.",Citational Play,,45
+focused,IR,Shouting Out the Scene,"Shout-outs to hyperpop labels, crews, collaborators and fellow artists; scene in-jokes.",Citational Play,,19
+initial,declaring_queerness,declaring queerness,Speaker names a queer or trans identity or calls queer sex/love normal.,QD,,8
+initial,playing_with_gender,playing with gender,"Lyrics bend or dissolve gender: emasculation, killing one's manhood, gender as immaterial.",QD,,4
+initial,using_queer_slang,using queer slang,"Uses ballroom / queer vernacular (e.g. 'serving cunt', 'slay').",QD,,1
+initial,desiring_a_boy,desiring a boy,"Speaker desires, cruises or chases a boy/man.",PN,Also counts toward QD when the artist lists any gender identity or sexual orientation in the context sheet.,7
+initial,desiring_a_girl,desiring a girl,Speaker desires or chases a girl/woman.,PN,Also counts toward QD when the artist lists any gender identity or sexual orientation in the context sheet.,6
+initial,wearing_gendered_style,wearing gendered style,"Trying on lipstick, dresses, skirts, tight shirts or makeup as self-presentation.",RM,Also counts toward QD when the artist lists any gender identity or sexual orientation in the context sheet.,4
+initial,defending_contested_love,defending contested love,Arguing over whether one's love is valid or allowed.,PN,Also counts toward QD when the artist lists any gender identity or sexual orientation in the context sheet.,1
+initial,mocking_masculinity,mocking masculinity,"Roasting a man's toughness, truck or body.",TH,Also counts toward QD when the artist lists any gender identity or sexual orientation in the context sheet.,2
+initial,concealing_self,concealing self,"Hiding one's true self, face, feelings or love; insisting no one knows the real you.",RM,Also counts toward QD when the artist lists any gender identity or sexual orientation in the context sheet.,6
+initial,renaming_self,renaming self,Changing or chanting one's name / initials.,RM,Also counts toward QD when the artist lists a (trans / nonbinary) gender identity in the context sheet.,3
+initial,adopting_persona,adopting persona,"Performing a persona or role: pony, vampire, puppy, goth, horror creature, poster boy.",RM,Also counts toward QD when the artist lists a (trans / nonbinary) gender identity in the context sheet.,13
+initial,questioning_identity,questioning identity,"Asking who one is, searching for one's place or wanting to feel like oneself.",RM,Also counts toward QD when the artist lists a (trans / nonbinary) gender identity in the context sheet.,11
+initial,modifying_body,modifying body,"Wanting to alter, escape, dissolve or purify the body.",RM,Also counts toward QD when the artist lists a (trans / nonbinary) gender identity in the context sheet.,12
+initial,hearing_love_as_music,hearing love as music,"Experiencing a lover or love itself as a song, beat or BPM.",MU,,6
+initial,making_music,making music,"Writing, recording, looping or bragging about making music.",MU,,8
+initial,relying_on_music,relying on music,"Music as solace, rescue or escape.",MU,,4
+initial,worshipping_the_beat,worshipping the beat,"Demanding bass, volume or the beat itself.",MU,,12
+initial,borrowing_rap_codes,borrowing rap codes,"Lifting rap conventions: ice, bands, opps, guns, lean, the come-up, posse talk.",GX,,24
+initial,borrowing_emo_scene,borrowing emo scene,"Lifting emo, scene, goth or pop-punk codes: MCR, Hot Topic, pits, black clothes, scene hair, RAWR.",GX,,10
+initial,borrowing_rock_metal,borrowing rock metal,"Invoking rock, metal or hardcore: rock-star poses, Nirvana, Doc Martens, metal.",GX,,5
+initial,borrowing_club_rave,borrowing club rave,"Invoking rave, hardstyle, techno, UK club or gym-hardstyle culture.",GX,,8
+initial,switching_languages,switching languages,"Switching into Japanese, Spanish or other languages and their pop scenes.",GX,,5
+initial,flexing_wealth,flexing wealth,"Boasting about money, designer brands or spending.",FX,,26
+initial,self_mythologizing,self mythologizing,"Proclaiming one's greatness, coldness, legend status or victory.",FX,,49
+initial,dismissing_haters,dismissing haters,"Brushing off haters, rumors, threats or lames.",FX,,9
+initial,craving_fame,craving fame,"Wanting fame, the spotlight, fans or one's name known.",FM,,13
+initial,being_watched,being watched,"Being seen, idealized, copied or performed for (camera, TV, fans).",FM,,9
+initial,living_online,living online,"Life lived on phones and platforms: timelines, Tumblr, Twitter, IG, MySpace, Newgrounds.",SC,,26
+initial,loving_through_tech,loving through tech,"Romance or intimacy with or through devices, software, texts and calls.",SC,,19
+initial,gaming,gaming,Playing or living through video games.,SC,,9
+initial,partying,partying,"Partying, clubbing or turning up.",PS,,31
+initial,drinking,drinking,Drinking alcohol or being drunk.,PS,,14
+initial,using_drugs,using drugs,"Taking drugs: molly, coke, pills, weed, lean, psychedelics.",PS,,51
+initial,pining,pining,"Longing for, obsessing over or idealizing a love interest.",PN,,51
+initial,caretaking_a_lover,caretaking a lover,"Comforting, protecting or promising to fix a lover.",PN,,14
+initial,waiting,waiting,Waiting alone for a lover or a call.,PN,,7
+initial,pleading,pleading,"Begging, pleading or asking to be chosen, let in or forgiven.",PN,,15
+initial,being_left,being left,"Being abandoned, ghosted, replaced or let go.",AB,,16
+initial,being_betrayed,being betrayed,"Being cheated on, lied to, used or let down.",AB,,21
+initial,grieving_love,grieving love,"Crying over, fighting through or trying to move on from a relationship.",AB,,25
+initial,submitting,submitting,"Submitting to, being consumed by or becoming a tool for a lover.",CS,,18
+initial,controlling_a_lover,controlling a lover,"Controlling, programming, hexing or draining a lover.",CS,,12
+initial,hating_self,hating self,"Self-hatred, self-blame or feeling worthless.",SD,,19
+initial,wanting_death,wanting death,"Wishing to die, fantasizing about death or suicide.",SD,,11
+initial,self_harming,self harming,Self-harm imagery or references.,SD,,6
+initial,spiraling,spiraling,"Breaking down: depression, anxiety, panic, isolation, burnout.",SD,,52
+initial,dissociating,dissociating,"Numbness, unreality, losing oneself or drifting.",DF,,14
+initial,dreaming_escape,dreaming escape,"Escaping through dreams, fantasy, portals, sleep, flight or prayer.",DF,,24
+initial,threatening_violence,threatening violence,"Threats, fights, killing, weapons or revenge.",TH,,51
+initial,committing_crime,committing crime,"Theft, fraud, robbery or running from police.",TH,,8
+initial,boasting_sex,boasting sex,"Sexual boasts, invitations or explicit sex.",SX,,33
+initial,commodifying_body,commodifying body,"The body as product, currency or weapon.",SX,,5
+initial,recalling_childhood,recalling childhood,"Childhood, school, family and growing up.",NO,,27
+initial,citing_2000s_web,citing 2000s web,"Nostalgic 2000s–2010s web and gadget culture: iPod Touch, MySpace, Tumblr, Newgrounds, RAWR X3, Boxxy.",NO,,10
+initial,citing_pop_culture,citing pop culture,"Name-dropping or sampling celebrities, films, anime, games and memes outside the scene.",PC,,45
+initial,shouting_out_scene,shouting out scene,"Shout-outs to hyperpop labels, crews, collaborators or artists.",IR,,19

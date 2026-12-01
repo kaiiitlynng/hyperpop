@@ -1,0 +1,434 @@
+[
+  {
+    "topic_id": 0,
+    "suggested_label": "Speed, blood & falling (suggested)",
+    "top_words": [
+      {
+        "word": "need",
+        "weight": 0.035797953605651855
+      },
+      {
+        "word": "stop",
+        "weight": 0.03550693765282631
+      },
+      {
+        "word": "pop",
+        "weight": 0.030559655278921127
+      },
+      {
+        "word": "head",
+        "weight": 0.030559655278921127
+      },
+      {
+        "word": "back",
+        "weight": 0.025030339136719704
+      },
+      {
+        "word": "pretty",
+        "weight": 0.019210007041692734
+      },
+      {
+        "word": "fall",
+        "weight": 0.018918991088867188
+      },
+      {
+        "word": "blood",
+        "weight": 0.018918991088867188
+      },
+      {
+        "word": "life",
+        "weight": 0.018918991088867188
+      },
+      {
+        "word": "ride",
+        "weight": 0.01804593950510025
+      },
+      {
+        "word": "see",
+        "weight": 0.01746390573680401
+      },
+      {
+        "word": "hit",
+        "weight": 0.017172889783978462
+      },
+      {
+        "word": "fast",
+        "weight": 0.01659085601568222
+      },
+      {
+        "word": "think",
+        "weight": 0.015135773457586765
+      },
+      {
+        "word": "boy",
+        "weight": 0.013098657131195068
+      }
+    ],
+    "n_items": 28,
+    "prior_weight_by_artist_context": {
+      "none listed": -0.875,
+      "trans/nonbinary": -0.754,
+      "LGB+ (orientation only)": -0.764
+    }
+  },
+  {
+    "topic_id": 1,
+    "suggested_label": "Bravado & profanity (suggested)",
+    "top_words": [
+      {
+        "word": "fuck",
+        "weight": 0.06299436092376709
+      },
+      {
+        "word": "think",
+        "weight": 0.05685359239578247
+      },
+      {
+        "word": "shit",
+        "weight": 0.040808361023664474
+      },
+      {
+        "word": "bitch",
+        "weight": 0.0338752381503582
+      },
+      {
+        "word": "get",
+        "weight": 0.032488614320755005
+      },
+      {
+        "word": "everybody",
+        "weight": 0.014264405705034733
+      },
+      {
+        "word": "bitches",
+        "weight": 0.01327395997941494
+      },
+      {
+        "word": "turn",
+        "weight": 0.012877780944108963
+      },
+      {
+        "word": "said",
+        "weight": 0.012877780944108963
+      },
+      {
+        "word": "say",
+        "weight": 0.012877780944108963
+      },
+      {
+        "word": "tryna",
+        "weight": 0.01267969235777855
+      },
+      {
+        "word": "big",
+        "weight": 0.011887334287166595
+      },
+      {
+        "word": "back",
+        "weight": 0.011689245700836182
+      },
+      {
+        "word": "money",
+        "weight": 0.010500709526240826
+      },
+      {
+        "word": "give",
+        "weight": 0.010104531422257423
+      }
+    ],
+    "n_items": 57,
+    "prior_weight_by_artist_context": {
+      "none listed": -0.952,
+      "trans/nonbinary": -0.608,
+      "LGB+ (orientation only)": -0.594
+    }
+  },
+  {
+    "topic_id": 2,
+    "suggested_label": "Love & desire (suggested)",
+    "top_words": [
+      {
+        "word": "make",
+        "weight": 0.050055909901857376
+      },
+      {
+        "word": "love",
+        "weight": 0.048451606184244156
+      },
+      {
+        "word": "baby",
+        "weight": 0.04668687283992767
+      },
+      {
+        "word": "go",
+        "weight": 0.033852431923151016
+      },
+      {
+        "word": "come",
+        "weight": 0.026633061468601227
+      },
+      {
+        "word": "fucking",
+        "weight": 0.023424452170729637
+      },
+      {
+        "word": "feel",
+        "weight": 0.01973455213010311
+      },
+      {
+        "word": "want",
+        "weight": 0.019413691014051437
+      },
+      {
+        "word": "girl",
+        "weight": 0.018130246549844742
+      },
+      {
+        "word": "get",
+        "weight": 0.016846803948283195
+      },
+      {
+        "word": "see",
+        "weight": 0.016044652089476585
+      },
+      {
+        "word": "look",
+        "weight": 0.014279915951192379
+      },
+      {
+        "word": "around",
+        "weight": 0.012194320559501648
+      },
+      {
+        "word": "take",
+        "weight": 0.011873459443449974
+      },
+      {
+        "word": "call",
+        "weight": 0.011392167769372463
+      }
+    ],
+    "n_items": 55,
+    "prior_weight_by_artist_context": {
+      "none listed": -0.365,
+      "trans/nonbinary": -0.363,
+      "LGB+ (orientation only)": -0.253
+    }
+  },
+  {
+    "topic_id": 3,
+    "suggested_label": "Partying, wishing & the world (suggested)",
+    "top_words": [
+      {
+        "word": "never",
+        "weight": 0.03195325657725334
+      },
+      {
+        "word": "party",
+        "weight": 0.028230728581547737
+      },
+      {
+        "word": "feel",
+        "weight": 0.026834780350327492
+      },
+      {
+        "word": "one",
+        "weight": 0.02047545835375786
+      },
+      {
+        "word": "better",
+        "weight": 0.01861419528722763
+      },
+      {
+        "word": "way",
+        "weight": 0.01845909096300602
+      },
+      {
+        "word": "could",
+        "weight": 0.016442719846963882
+      },
+      {
+        "word": "world",
+        "weight": 0.014426350593566895
+      },
+      {
+        "word": "life",
+        "weight": 0.014116140082478523
+      },
+      {
+        "word": "everything",
+        "weight": 0.01303040236234665
+      },
+      {
+        "word": "eyes",
+        "weight": 0.01209976989775896
+      },
+      {
+        "word": "wish",
+        "weight": 0.011944664642214775
+      },
+      {
+        "word": "much",
+        "weight": 0.011944664642214775
+      },
+      {
+        "word": "really",
+        "weight": 0.01178955938667059
+      },
+      {
+        "word": "get",
+        "weight": 0.011014033108949661
+      }
+    ],
+    "n_items": 76,
+    "prior_weight_by_artist_context": {
+      "none listed": -0.34,
+      "trans/nonbinary": -0.345,
+      "LGB+ (orientation only)": -0.092
+    }
+  },
+  {
+    "topic_id": 4,
+    "suggested_label": "Promises & begging (multilingual) (suggested)",
+    "top_words": [
+      {
+        "word": "keep",
+        "weight": 0.076584093272686
+      },
+      {
+        "word": "promise",
+        "weight": 0.059968359768390656
+      },
+      {
+        "word": "eye",
+        "weight": 0.05129928141832352
+      },
+      {
+        "word": "see",
+        "weight": 0.0354059636592865
+      },
+      {
+        "word": "bad",
+        "weight": 0.029626578092575073
+      },
+      {
+        "word": "begging",
+        "weight": 0.028181731700897217
+      },
+      {
+        "word": "c'est",
+        "weight": 0.028181731700897217
+      },
+      {
+        "word": "feel",
+        "weight": 0.02673688530921936
+      },
+      {
+        "word": "quiero",
+        "weight": 0.024569615721702576
+      },
+      {
+        "word": "get",
+        "weight": 0.02240234613418579
+      },
+      {
+        "word": "dancing",
+        "weight": 0.02240234613418579
+      },
+      {
+        "word": "things",
+        "weight": 0.019512653350830078
+      },
+      {
+        "word": "pocket",
+        "weight": 0.019512653350830078
+      },
+      {
+        "word": "la-la-la",
+        "weight": 0.019512653350830078
+      },
+      {
+        "word": "si",
+        "weight": 0.01879023015499115
+      }
+    ],
+    "n_items": 19,
+    "prior_weight_by_artist_context": {
+      "none listed": -2.073,
+      "trans/nonbinary": -2.778,
+      "LGB+ (orientation only)": -1.694
+    }
+  },
+  {
+    "topic_id": 5,
+    "suggested_label": "Time, night & hating (suggested)",
+    "top_words": [
+      {
+        "word": "time",
+        "weight": 0.06280773878097534
+      },
+      {
+        "word": "take",
+        "weight": 0.04463751241564751
+      },
+      {
+        "word": "want",
+        "weight": 0.03831743821501732
+      },
+      {
+        "word": "go",
+        "weight": 0.029824834316968918
+      },
+      {
+        "word": "tell",
+        "weight": 0.028442317619919777
+      },
+      {
+        "word": "hate",
+        "weight": 0.02152973599731922
+      },
+      {
+        "word": "night",
+        "weight": 0.02014721930027008
+      },
+      {
+        "word": "every",
+        "weight": 0.01836969703435898
+      },
+      {
+        "word": "right",
+        "weight": 0.017974693328142166
+      },
+      {
+        "word": "need",
+        "weight": 0.016987180337309837
+      },
+      {
+        "word": "fuckin",
+        "weight": 0.016592176631093025
+      },
+      {
+        "word": "mind",
+        "weight": 0.01639467291533947
+      },
+      {
+        "word": "put",
+        "weight": 0.016197171062231064
+      },
+      {
+        "word": "always",
+        "weight": 0.012049620039761066
+      },
+      {
+        "word": "last",
+        "weight": 0.012049620039761066
+      }
+    ],
+    "n_items": 44,
+    "prior_weight_by_artist_context": {
+      "none listed": -0.618,
+      "trans/nonbinary": -0.329,
+      "LGB+ (orientation only)": -0.553
+    }
+  }
+]
