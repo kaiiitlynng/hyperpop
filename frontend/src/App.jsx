@@ -37,6 +37,12 @@ const COMPARE = {
   rank: (a, b) => a.artist_rank - b.artist_rank,
 }
 
+// The artist's Last.fm page: stored in songs.json, else taken from the track's Last.fm URL
+// (https://www.last.fm/music/<artist>/_/<track>), else built from the artist's name.
+const artistLastfmUrl = (song) => song.artist_lastfm_url
+  || song.lastfm_url?.split('/_/')[0]
+  || `https://www.last.fm/music/${encodeURIComponent(song.artist).replace(/%20/g, '+')}`
+
 const themesOf = (song) => (song.axial_codes || '')
   .split(';')
   .map((code) => code.split(':')[0].trim().toLowerCase())
@@ -59,7 +65,7 @@ function App() {
   const sort = { key: sortKey, reversed, setKey: setSortKey, toggleReversed: () => setReversed((value) => !value) }
 
   useEffect(() => {
-    fetch('/data/songs.json')
+    fetch('/data/songs.json', { cache: 'no-cache' })
       .then((response) => {
         if (!response.ok) throw new Error('Could not load the song collection.')
         return response.json()
@@ -308,9 +314,7 @@ function TrackPage({ songs, index, order, onNavigate, onBack }) {
       <header className="release-title">
         <button type="button" className="button back-button" onClick={onBack}>← Back</button>
         <h1>{song.track}</h1>
-        <p>by {song.artist_lastfm_url
-          ? <a href={song.artist_lastfm_url} target="_blank" rel="noreferrer">{song.artist}</a>
-          : song.artist}</p>
+        <p>by <a href={artistLastfmUrl(song)} target="_blank" rel="noreferrer">{song.artist}</a></p>
       </header>
 
       <div className="release-main">
