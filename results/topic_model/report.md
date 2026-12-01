@@ -1,5 +1,7 @@
 # Topic model of the hyperpop lyrics vs. the axial codes
 
+> **Superseded for coding v5:** this run compares against the v4 axial codes. See `results/clustering/report.md` for the v5 code clusters and the artist-context analysis.
+
 **Summary.** LDA on the lyrics does not find stable clusters. At k=10, rerunning with another seed regroups the songs almost at random (mean pairwise ARI 0.028 over 10 seeds). The topics carry a small signal for three of the nine axial codes and little or none for the rest. I do not recommend shipping `topic_facet` in the browser as it stands.
 
 ## 1. Method
