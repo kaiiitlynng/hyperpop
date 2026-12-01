@@ -18,6 +18,12 @@ PLACEHOLDER_IMAGE = "2a96cbd8b46e442fc41c2b86b821562f"
 CODING_FIELDS = ("lyric_basis", "axial_codes")
 # Topic facets that are not a cluster.
 NO_CLUSTER = {"mixed", "no usable text"}
+# Covers chosen by hand: (artist, track) -> the album by that artist whose cover to use.
+COVER_OVERRIDES = {
+    ("Namasenda", "☆ (feat. Oklou)"): "Unlimited Ammo",
+    ("Dylan Brady", "314 (feat. Night Lovell)"): "All I Ever Wanted",
+    ("CAKE POP", "Almost Famous"): "Cake Pop 2",
+}
 # Pages of an artist's albums to search for a missing cover (artist.getTopAlbums).
 DISCOGRAPHY_PAGES = 3
 DISCOGRAPHY_PAGE_SIZE = 200
@@ -81,6 +87,18 @@ def discography_cover(api_key, row, album_title):
         if page >= int(data.get("@attr", {}).get("totalPages", 1) or 1) or len(albums) < DISCOGRAPHY_PAGE_SIZE:
             break
     return None
+
+
+def album_cover(api_key, artist, album_title):
+    """The cover of a named album: album.getInfo first, then the artist's album list."""
+    try:
+        album = lastfm_request(api_key, "album.getInfo", artist=artist, album=album_title).get("album", {})
+        cover = largest_image(album.get("image", []))
+        if cover:
+            return {"album": album.get("name", album_title), "cover_url": cover}
+    except (RuntimeError, requests.HTTPError):
+        pass  # Unknown album, or album.getInfo refused (it can require Last.fm Pro); try the album list.
+    return discography_cover(api_key, {"artist": artist, "track": album_title}, album_title)
 
 
 def fetch_media(api_key, row):
@@ -169,6 +187,18 @@ def main():
                 detail = error if isinstance(error, RuntimeError) else type(error).__name__
                 print(f"no artist link for {row['artist']}: {detail}")
                 media = {**media, "artist_lastfm_url": ""}
+        override = COVER_OVERRIDES.get((row["artist"], row["track"]))
+        if override:
+            try:
+                found = album_cover(api_key, row["artist"], override)
+            except requests.RequestException as error:
+                print(f"no override cover for {row['artist']} - {row['track']}: {type(error).__name__}")
+                found = None
+            if found:
+                media = {**media, "cover_url": found["cover_url"], "album": found["album"]}
+                print(f"cover from chosen album: {row['artist']} - {row['track']} -> {found['album']}")
+            else:
+                print(f"chosen album has no cover: {row['artist']} - {row['track']} -> {override}")
         if not media.get("cover_url"):
             try:
                 found = discography_cover(api_key, row, media.get("album", ""))
