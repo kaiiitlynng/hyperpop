@@ -91,7 +91,12 @@ function App() {
   let content
   if (loadError) content = <p className="status-message" role="alert">Error: {loadError}</p>
   else if (!songs.length) content = <p className="status-message" role="status">Loading...</p>
-  else if (song) content = <TrackPage key={trackIndex} songs={songs} index={trackIndex} onNavigate={goTo} onSearch={search} onBack={() => goTo(null)} />
+  else if (song) {
+    // Previous/next follow the grid as currently searched and filtered, if this track is in it.
+    const visible = visibleIndices(songs, query, selectedCodes, selectedClusters)
+    const order = visible.includes(trackIndex) ? visible : songs.map((_, index) => index)
+    content = <TrackPage key={trackIndex} songs={songs} index={trackIndex} order={order} onNavigate={goTo} onSearch={search} onBack={() => goTo(null)} />
+  }
   else content = <IndexPage songs={songs} query={query} codes={selectedCodes} clusters={selectedClusters} onNavigate={goTo} />
 
   return (
@@ -111,9 +116,12 @@ function App() {
       <div className="layout">
         <aside className="sidebar" aria-label="About and filters">
           <p className="intro">
-            Hyperpop is an internet-born microgenre that pushes pop to extremes: pitch-shifted vocals, distorted bass
-            and maximal synths, borrowing from rap, emo, trance and club music. This collection holds 300 songs, three
-            from each of the top 100 artists on Last.fm&rsquo;s hyperpop tag, coded for what their lyrics are about.
+            Hyperpop is an emerging electronic genre that blends maximalist production with elements from pop, rock,
+            and hip-hop. As a result, there is no cohesive hyperpop &lsquo;sound&rsquo;.
+          </p>
+          <p className="intro">
+            This collection of 300 songs from Last.fm hyperpop-tagged artists focuses instead on content and context:
+            is there any cohesion lyrically? do identity and genre synthesis correlate to specific themes?
           </p>
           <TagFilter title="my codes" groups={MY_CODES} selected={selectedCodes} onToggle={toggle(setSelectedCodes)} />
           <TagFilter title="clusters" groups={CLUSTERS} selected={selectedClusters} onToggle={toggle(setSelectedClusters)} />
@@ -181,15 +189,22 @@ function TagFilter({ title, groups, selected, onToggle }) {
   )
 }
 
-function IndexPage({ songs, query, codes, clusters, onNavigate }) {
+// Indices of the songs the grid shows, in grid order. Any selected code within a section matches;
+// both sections must match when both have selections.
+function visibleIndices(songs, query, codes, clusters) {
   const needle = query.trim().toLowerCase()
-  const filtered = codes.size > 0 || clusters.size > 0
-  // Any selected code within a section matches; both sections must match when both have selections.
-  const matches = songs
+  return songs
     .map((song, index) => ({ song, index }))
     .filter(({ song }) => [song.track, song.artist, song.album].some((value) => value?.toLowerCase().includes(needle)))
     .filter(({ song }) => codes.size === 0 || themesOf(song).some((code) => codes.has(code)))
     .filter(({ song }) => clusters.size === 0 || clusters.has(song.cluster))
+    .map(({ index }) => index)
+}
+
+function IndexPage({ songs, query, codes, clusters, onNavigate }) {
+  const needle = query.trim().toLowerCase()
+  const filtered = codes.size > 0 || clusters.size > 0
+  const matches = visibleIndices(songs, query, codes, clusters).map((index) => ({ song: songs[index], index }))
 
   return (
     <>
@@ -222,9 +237,10 @@ function TagSection({ title, tags, empty }) {
 
 const formatCount = (value) => Number(value).toLocaleString()
 
-function TrackPage({ songs, index, onNavigate, onSearch, onBack }) {
+function TrackPage({ songs, index, order, onNavigate, onSearch, onBack }) {
   const song = songs[index]
-  const total = songs.length
+  const total = order.length
+  const position = order.indexOf(index)
   const moreTracks = songs
     .map((other, otherIndex) => ({ other, otherIndex }))
     .filter(({ other, otherIndex }) => other.artist === song.artist && otherIndex !== index)
@@ -246,9 +262,9 @@ function TrackPage({ songs, index, onNavigate, onSearch, onBack }) {
 
       <div className="release-main">
         <nav className="track-nav" aria-label="Track navigation">
-          <button type="button" className="button" onClick={() => onNavigate((index - 1 + total) % total)}>Previous</button>
-          <button type="button" className="button button-primary" onClick={() => onNavigate((index + 1) % total)}>Next track</button>
-          <span className="secondary">{index + 1} / {total}</span>
+          <button type="button" className="button" onClick={() => onNavigate(order[(position - 1 + total) % total])}>Previous</button>
+          <button type="button" className="button button-primary" onClick={() => onNavigate(order[(position + 1) % total])}>Next track</button>
+          <span className="secondary">{position + 1} / {total}</span>
         </nav>
         <section>
           <h2 className="section-title">Lyrics</h2>
