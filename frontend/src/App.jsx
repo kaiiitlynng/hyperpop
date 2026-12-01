@@ -6,10 +6,10 @@ const MY_CODES = [
   { category: 'context', codes: ['queer self-fashioning', 'genre borrowing'] },
   {
     category: 'content',
-    codes: [
-      'love as damage', 'music as lifeline',
-      'hedonic coping', 'weaponized excess', 'self-erasure', 'spectacle & status',
-      'citational play', 'screen-mediated selves',
+    subgroups: [
+      { category: 'love', codes: ['love as damage', 'music as lifeline'] },
+      { category: 'fame', codes: ['hedonic coping', 'weaponized excess', 'self-erasure', 'spectacle & status'] },
+      { category: 'culture', codes: ['citational play', 'screen-mediated selves'] },
     ],
   },
 ]
@@ -18,7 +18,9 @@ const CLUSTERS = [
   { category: 'romance', codes: ['love & desire', 'promises & begging (multilingual)'] },
   { category: 'mood', codes: ['partying, wishing & the world', 'time, night & hating'] },
 ]
-const ALL_TAGS = [...new Set([...MY_CODES, ...CLUSTERS].flatMap((group) => group.codes))]
+// A group lists its codes directly, or in labelled subgroups.
+const groupCodes = (group) => group.codes ?? group.subgroups.flatMap((subgroup) => subgroup.codes)
+const ALL_TAGS = [...new Set([...MY_CODES, ...CLUSTERS].flatMap(groupCodes))]
 // One distinct colour per tag, in ALL_TAGS order. Each passes 4.5:1 contrast with the dark text.
 const PALETTE = [
   '#ff8fcf', '#ffd23f', '#9fa8ff', '#ff6b6b', '#c58bff', '#ff9f43', '#7ee0c3', '#5ec8ff', '#d4f06b', '#c8a27a',
@@ -199,6 +201,14 @@ function Tag({ tag, selected, onToggle }) {
   )
 }
 
+function TagList({ tags, selected, onToggle }) {
+  return (
+    <ul className="tags">
+      {tags.map((tag) => <li key={tag}><Tag tag={tag} selected={selected.has(tag)} onToggle={onToggle} /></li>)}
+    </ul>
+  )
+}
+
 function TagFilter({ title, groups, selected, onToggle, onClear }) {
   return (
     <section className="tag-filter">
@@ -212,12 +222,20 @@ function TagFilter({ title, groups, selected, onToggle, onClear }) {
           </button>
         )}
       </div>
-      {groups.map(({ category, codes }) => (
+      {groups.map(({ category, codes, subgroups }) => (
         <div className="tag-group" key={category}>
           <h3 className="tag-category">{category}</h3>
-          <ul className="tags">
-            {codes.map((tag) => <li key={tag}><Tag tag={tag} selected={selected.has(tag)} onToggle={onToggle} /></li>)}
-          </ul>
+          {codes && <TagList tags={codes} selected={selected} onToggle={onToggle} />}
+          {subgroups && (
+            <div className="tag-subgroups">
+              {subgroups.map((subgroup) => (
+                <div className="tag-subgroup" key={subgroup.category}>
+                  <h4 className="tag-category">{subgroup.category}</h4>
+                  <TagList tags={subgroup.codes} selected={selected} onToggle={onToggle} />
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       ))}
     </section>

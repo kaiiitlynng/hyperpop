@@ -77,6 +77,8 @@
 }
 .tag-clear:hover { background: var(--input-fill); color: var(--black); }
 .tag-group + .tag-group { margin-top: 14px; }
+.tag-subgroups { padding-left: 10px; border-left: 1px solid var(--divider); }
+.tag-subgroup + .tag-subgroup { margin-top: 10px; }
 .tag-category {
   margin-bottom: 6px;
   color: var(--text-secondary);
