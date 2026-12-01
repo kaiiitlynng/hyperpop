@@ -21,6 +21,9 @@ const PALETTE = [
 ]
 const TAG_COLOR = Object.fromEntries(ALL_TAGS.map((tag, i) => [tag, PALETTE[i]]))
 
+// The search bar is hidden for now; set to true to show it again.
+const SHOW_SEARCH = false
+
 const SORTS = {
   track: 'A–Z by song',
   artist: 'A–Z by artist',
@@ -119,6 +122,7 @@ function App() {
     <>
       <header className="site-header">
         <AppLink className="logo" href="/" onNavigate={() => search('')}>hyperpop</AppLink>
+        {SHOW_SEARCH && (
         <form className="search" role="search" onSubmit={(event) => event.preventDefault()}>
           <input
             type="search"
@@ -128,6 +132,7 @@ function App() {
             onChange={(event) => search(event.target.value)}
           />
         </form>
+        )}
       </header>
       <div className="layout">
         <aside className="sidebar" aria-label="About and filters">
