@@ -1,0 +1,352 @@
+none listed                156
+trans/nonbinary             84
+LGB+ (orientation only)     60
+no tokens left: ['A. G. Cook - Britpop', 'CUPSIZE - ты любишь танцевать', 'CUPSIZE - высокий градус', 'CUPSIZE - целую тебя']
+vocab=1223 tokens/doc median=85.0 min=0 under20=11
+
+=== DMR (artist context) k=4 c_v=0.429 ARI=0.138
+topic 0 (n=65): fuck think shit bitch head pop hit need back talk
+      0.91 recovery girl - IM UPSET
+      0.84 Kid Trash - EXOTIC
+      0.83 Cortisa Star - Bad ASF
+topic 1 (n=134): get never make tell keep back could want life take
+      0.98 Tsu Nami - Obsessed
+      0.98 Jigitz - let me go*
+      0.97 Lieu - drain
+topic 2 (n=46): feel take one girl make world better promise lonely baby
+      0.96 Tsu Nami - alone (dancing on my own)
+      0.91 Théa - ALLO?C MOI
+      0.90 Danny L Harle - On A Mountain
+topic 3 (n=51): time go baby love party see come want night hate
+      0.99 Tsu Nami - eye2eye
+      0.96 Dylan Brady - What I made 4 u [lofi-dub]
+      0.94 RomancePlanet - FALL FROM THE SKY PT. 2 - NTECORE
+
+=== LDA (lyrics only) k=4 c_v=0.434 ARI=0.148
+
+=== DMR (artist context) k=6 c_v=0.380 ARI=0.221
+topic 0 (n=29): need stop pop head back pretty fall blood life ride
+      0.93 RomancePlanet - FALL FROM THE SKY PT. 2 - NTECORE
+      0.93 saraunh0ly - wutiwant
+      0.88 Rebecca Black - Sugar Water Cyanide
+topic 1 (n=63): fuck think shit bitch get everybody bitches turn said say
+      0.91 recovery girl - IM UPSET
+      0.86 Slayyyter - $T. LOSER
+      0.83 Kid Trash - EXOTIC
+topic 2 (n=60): make love baby go come fucking feel want girl get
+      0.94 Dylan Brady - What I made 4 u [lofi-dub]
+      0.86 Danny L Harle - On A Mountain
+      0.85 Alice Longyu Gao - Lesbians <3
+topic 3 (n=78): never party feel one better way could world life everything
+      0.97 kmoe - it gets lonely
+      0.87 Ninajirachi - Fuck My Computer
+      0.85 blackwinterwells - nicotine
+topic 4 (n=19): keep promise eye see bad begging c'est feel quiero get
+      0.99 Tsu Nami - eye2eye
+      0.92 Tsu Nami - alone (dancing on my own)
+      0.90 Théa - ALLO?C MOI
+topic 5 (n=47): time take want go tell hate night every right need
+      0.97 six impala - 6FINGERDEATHPUNCH
+      0.96 Petal Supply - I Like You a Lot
+      0.88 horsegiirL - eat, sleep, slay, 🔁
+
+=== LDA (lyrics only) k=6 c_v=0.420 ARI=0.187
+
+=== DMR (artist context) k=8 c_v=0.399 ARI=0.161
+topic 0 (n=14): life pop hit blood real back c'est ice wall bass
+      0.89 Théa - ALLO?C MOI
+      0.87 Rebecca Black - Sugar Water Cyanide
+      0.81 Théa - PTSMR
+topic 1 (n=60): think fuck shit bitch say bitches said pretty tryna big
+      0.87 Slayyyter - $T. LOSER
+      0.85 Cortisa Star - Bad ASF
+      0.85 recovery girl - IM UPSET
+topic 2 (n=41): baby make go love come want look see feel might
+      0.94 Namasenda - Cola
+      0.93 Dylan Brady - What I made 4 u [lofi-dub]
+      0.88 Jane Remover - Music Baby
+topic 3 (n=43): get back fucking could say call turn much really eyes
+      0.79 horsegiirL - eat, sleep, slay, 🔁
+      0.78 Rebecca Black - Friday
+      0.73 aldn - fall at the same time
+topic 4 (n=46): feel keep never away wish lonely get help better love
+      0.91 kmoe - it gets lonely
+      0.91 Tsu Nami - Obsessed
+      0.85 gupi - False Awakening
+topic 5 (n=44): one need tell girl right take world promise even leave
+      0.84 Ninajirachi - Fuck My Computer
+      0.83 CAKE POP - Black Rum feat. Lewis Grant & Ravenna Golden
+      0.83 CAKE POP - Black Rum
+topic 6 (n=20): time party see eye hate fall would every mind seem
+      0.98 Tsu Nami - eye2eye
+      0.91 RomancePlanet - FALL FROM THE SKY PT. 2 - NTECORE
+      0.78 Charli xcx - party 4 u
+topic 7 (n=28): want take head night stop see uh-uh-uh fast said enough
+      0.96 six impala - 6FINGERDEATHPUNCH
+      0.93 Riovaz - Prom Night
+      0.87 Rojuu - Memorias de Plástico
+
+=== LDA (lyrics only) k=8 c_v=0.409 ARI=0.173
+
+=== DMR (artist context) k=10 c_v=0.380 ARI=0.191
+topic 0 (n=12): back pop head everybody hit pretty c'est turn blood life
+      0.90 Théa - ALLO?C MOI
+      0.87 Rebecca Black - Sugar Water Cyanide
+      0.80 Théa - PTSMR
+topic 1 (n=33): love need tell stop away fall fucking hold cut say
+      0.93 RomancePlanet - FALL FROM THE SKY PT. 2
+      0.92 RomancePlanet - FALL FROM THE SKY PT. 2 - NTECORE
+      0.87 CAKE POP - Black Rum
+topic 2 (n=48): fuck shit bitch get think bitches tryna talk say said
+      0.90 recovery girl - IM UPSET
+      0.79 Kid Trash - EXOTIC
+      0.78 Cortisa Star - Bad ASF
+topic 3 (n=75): never take way could better everything time really leave feel
+      0.93 Lieu - drain
+      0.85 Ninajirachi - ฅ^•ﻌ•^ฅ
+      0.80 glaive - astrid
+topic 4 (n=39): baby make come see look fuck get call much fucking
+      0.95 Dylan Brady - What I made 4 u [lofi-dub]
+      0.80 Jane Remover - Music Baby
+      0.74 SEBii - Lovestory
+topic 5 (n=16): party keep life lonely back kill real feeling still bad
+      0.96 kmoe - it gets lonely
+      0.77 Charli xcx - party 4 u
+      0.77 Riovaz - Prom Night
+topic 6 (n=19): one take right world girl go another never watch hand
+      0.95 Jigitz - let me go*
+      0.80 horsegiirL - eat, sleep, slay, 🔁
+      0.73 Ninajirachi - Fuck My Computer
+topic 7 (n=17): feel see get make promise eye want girl begging dancing
+      0.98 Tsu Nami - eye2eye
+      0.95 Tsu Nami - alone (dancing on my own)
+      0.91 Danny L Harle - On A Mountain
+topic 8 (n=18): go time night boys want hate every fast fuckin girls
+      0.69 Petal Supply - I Like You a Lot
+      0.68 That Kid - Rocket
+      0.66 XTINA GG - ADDICTED 2 YOU
+topic 9 (n=19): think want uh-uh-uh keep punch enough push quiero shut mouth
+      0.96 six impala - 6FINGERDEATHPUNCH
+      0.94 Tsu Nami - Obsessed
+      0.86 Rojuu - Memorias de Plástico
+
+=== LDA (lyrics only) k=10 c_v=0.373 ARI=0.152
+
+=== DMR (artist context) k=12 c_v=0.376 ARI=0.178
+topic 0 (n=8): pop back hit pretty c'est bass monster main hello right
+      0.92 Rebecca Black - Sugar Water Cyanide
+      0.91 Théa - ALLO?C MOI
+      0.80 Théa - JUSTE AMIS
+topic 1 (n=17): get keep see eye blood stay begging mind body forever
+      0.98 Tsu Nami - eye2eye
+      0.68 Shygirl - 4eva
+      0.66 aespa - Savage
+topic 2 (n=44): shit bitch fuck get everybody bitches talk tryna want big
+      0.68 Rebecca Black - Friday
+      0.68 Cortisa Star - Bad ASF
+      0.67 KidSnorlax - leaking red glitter
+topic 3 (n=23): fuck make need come baby might give get turn even
+      0.89 Jane Remover - Music Baby
+      0.71 Kid Trash - EXOTIC
+      0.69 CAKE POP - Black Rum feat. Lewis Grant & Ravenna Golden
+topic 4 (n=45): never fucking love could really much even back said still
+      0.81 KATSEYE - Touch
+      0.70 DJ Re:code - Prodigal
+      0.68 Alice Longyu Gao - Lesbians <3
+topic 5 (n=22): look see put call come baby mouth nothing little shut
+      0.90 Dylan Brady - What I made 4 u [lofi-dub]
+      0.88 Rakky Ripper - Cyberpet
+      0.86 Rojuu - Memorias de Plástico
+topic 6 (n=11): party life head lonely hate boys girls real kill fuckin
+      0.88 kmoe - it gets lonely
+      0.71 Charli xcx - party 4 u
+      0.69 Namasenda - ☆ (feat. Oklou)
+topic 7 (n=18): baby take say love left heart one hand enough still
+      0.85 Domiziana - Ohne Benzin
+      0.83 Riovaz - Prom Night
+      0.74 Kid Trash - PALM ANGELS
+topic 8 (n=25): one girl back world promise love make away never around
+      0.89 saraunh0ly - walkingbackwardz
+      0.89 Jigitz - let me go*
+      0.87 Ninajirachi - Fuck My Computer
+topic 9 (n=43): think time need would fall feel better help wish get
+      0.88 RomancePlanet - FALL FROM THE SKY PT. 2 - NTECORE
+      0.87 RomancePlanet - DREAM
+      0.82 RomancePlanet - FALL FROM THE SKY PT. 2
+topic 10 (n=23): go stop take tell night right time every told ride
+      0.74 That Kid - Rocket
+      0.72 XTINA GG - Eyes On The Screen
+      0.71 Frost Children - CONTROL
+topic 11 (n=17): feel want make take tell push uh-uh-uh punch dancing looking
+      0.95 six impala - 6FINGERDEATHPUNCH
+      0.94 Tsu Nami - alone (dancing on my own)
+      0.93 Lieu - drain
+
+=== LDA (lyrics only) k=12 c_v=0.372 ARI=0.201
+
+=== DMR (artist context) k=15 c_v=0.381 ARI=0.129
+topic 0 (n=30): never head way better help pretty things getting thought could
+      0.82 A. G. Cook - Lucifer
+      0.81 Namasenda - ☆ (feat. Oklou)
+      0.76 gupi - False Awakening
+topic 1 (n=13): back pop everybody hit fucking blood turn someone friends cut
+      0.95 Rebecca Black - Sugar Water Cyanide
+      0.65 Cmten - turn ur back on me (feat. grimtweakr)
+      0.50 Syko - #BrooklynBloodPop!
+topic 2 (n=34): shit fuck bitch bitches tryna big said say still give
+      0.66 Lieu - threat
+      0.61 Cortisa Star - Fun
+      0.58 KidSnorlax - leaking red glitter
+topic 3 (n=12): get keep stay bad try even forever high new mind
+      0.71 Shygirl - 4eva
+      0.71 Domiziana - Ohne Benzin
+      0.67 aespa - Savage
+topic 4 (n=22): fuck make come give need hold think might baby quiero
+      0.88 Rakky Ripper - Cyberpet
+      0.88 Rojuu - Memorias de Plástico
+      0.88 Rojuu - Umi
+topic 5 (n=14): stop take tell want back break ask leave god even
+      0.91 Lieu - drain
+      0.91 recovery girl - Blob Rave
+      0.66 brakence - venus fly trap
+topic 6 (n=32): see say call much left made eyes baby love put
+      0.91 Dylan Brady - What I made 4 u [lofi-dub]
+      0.85 saraunh0ly - wutiwant
+      0.78 Jigitz - see u
+topic 7 (n=8): party life hate real fuckin come molly would believe find
+      0.78 Charli xcx - party 4 u
+      0.66 8485 - G.I.R.L.
+      0.49 NOT THE MAIN CHARACTERS - I Hate Every1
+topic 8 (n=17): baby make look love away lonely feel girl keep tell
+      0.88 kmoe - it gets lonely
+      0.71 Frost Children - Creep
+      0.71 Isabel LaRosa - i'm yours
+topic 9 (n=21): feel take promise everything okay hard look gone feels dancing
+      0.94 Tsu Nami - alone (dancing on my own)
+      0.60 Jane Remover - Dancing with your eyes closed
+      0.58 horsegiirL - Harvest Heartbreak
+topic 10 (n=25): one right need girl world want heart never stuck lost
+      0.96 Jigitz - let me go*
+      0.83 Ninajirachi - Fuck My Computer
+      0.63 rommulas - Left to Right
+topic 11 (n=8): eye c'est begging see la-la-la seems shy main time thinking
+      0.98 Tsu Nami - eye2eye
+      0.89 Théa - ALLO?C MOI
+      0.70 Théa - PTSMR
+topic 12 (n=25): go love crazy fucking say take ride fall fast boy
+      0.91 RomancePlanet - FALL FROM THE SKY PT. 2
+      0.90 RomancePlanet - FALL FROM THE SKY PT. 2 - NTECORE
+      0.86 horsegiirL - eat, sleep, slay, 🔁
+topic 13 (n=26): think time night every could girls wish last boys tell
+      0.88 Petal Supply - 2MUCH
+      0.78 Slayyyter - $T. LOSER
+      0.78 Sophie - Immaterial
+topic 14 (n=9): want make feel take uh-uh-uh enough push punch put shut
+      0.96 six impala - 6FINGERDEATHPUNCH
+      0.75 Sophie - BIPP
+      0.62 Kid Trash - PALM ANGELS
+
+=== LDA (lyrics only) k=15 c_v=0.392 ARI=0.147
+
+ k                model   c_v  seed_pairwise_ARI  share_assigned  smallest_topic  largest_topic
+ 4 DMR (artist context) 0.429              0.138           0.987              46            134
+ 4    LDA (lyrics only) 0.434              0.148           0.987              46            135
+ 6 DMR (artist context) 0.380              0.221           0.930              19             78
+ 6    LDA (lyrics only) 0.420              0.187           0.917              21             67
+ 8 DMR (artist context) 0.399              0.161           0.830              14             60
+ 8    LDA (lyrics only) 0.409              0.173           0.830              16             61
+10 DMR (artist context) 0.380              0.191           0.883              12             75
+10    LDA (lyrics only) 0.373              0.152           0.870               9             87
+12 DMR (artist context) 0.376              0.178           0.733               8             45
+12    LDA (lyrics only) 0.372              0.201           0.763               9             49
+15 DMR (artist context) 0.381              0.129           0.700               8             34
+15    LDA (lyrics only) 0.392              0.147           0.720               8             33
+                                   none listed  trans/nonbinary  LGB+ (orientation only)
+topic                                                                                   
+Speed, blood & falling                   -0.87            -0.75                    -0.76
+Bravado & profanity                      -0.95            -0.61                    -0.59
+Love & desire                            -0.36            -0.36                    -0.25
+Partying, wishing & the world            -0.34            -0.34                    -0.09
+Promises & begging (multilingual)        -2.07            -2.78                    -1.69
+Time, night & hating                     -0.62            -0.33                    -0.55
+                        target  n_songs   NMI    AMI  perm_p_artist_blocks               most_enriched_topic  enriched_rate  base_rate  share_in_one_topic
+         Queer Self-Fashioning       58 0.009 -0.002                 0.624                     Love & desire          0.255      0.193               0.276
+             Music as Lifeline       27 0.016  0.005                 0.219              Time, night & hating          0.114      0.090               0.222
+               Genre Borrowing       48 0.071  0.061                 0.001               Bravado & profanity          0.456      0.160               0.542
+            Spectacle & Status       80 0.069  0.059                 0.001               Bravado & profanity          0.632      0.267               0.450
+        Screen-Mediated Selves       43 0.014  0.003                 0.275              Time, night & hating          0.205      0.143               0.233
+                Love as Damage      143 0.040  0.030                 0.001 Promises & begging (multilingual)          0.684      0.477               0.315
+                  Self-Erasure       99 0.015  0.005                 0.194              Time, night & hating          0.455      0.330               0.273
+                Hedonic Coping       78 0.008 -0.002                 0.718            Speed, blood & falling          0.393      0.260               0.218
+             Weaponized Excess       78 0.032  0.022                 0.003               Bravado & profanity          0.421      0.260               0.308
+               Citational Play       82 0.017  0.007                 0.132               Bravado & profanity          0.386      0.273               0.268
+artist lists LGBTQ+ (3 groups)      144 0.027  0.010                 0.453               Bravado & profanity          0.596      0.480               0.236
+                        target  n_songs   NMI    AMI  perm_p_artist_blocks most_enriched_topic  enriched_rate  base_rate  share_in_one_topic
+         Queer Self-Fashioning       58 0.009 -0.001                 0.556                   0          0.273      0.193               0.241
+             Music as Lifeline       27 0.004 -0.008                 0.956                   0          0.121      0.090               0.222
+               Genre Borrowing       48 0.068  0.058                 0.001                   1          0.443      0.160               0.562
+            Spectacle & Status       80 0.069  0.060                 0.001                   1          0.623      0.267               0.475
+        Screen-Mediated Selves       43 0.012  0.001                 0.326                   5          0.178      0.143               0.209
+                Love as Damage      143 0.043  0.034                 0.001                   2          0.645      0.477               0.280
+                  Self-Erasure       99 0.026  0.016                 0.012                   5          0.556      0.330               0.253
+                Hedonic Coping       78 0.018  0.008                 0.134                   0          0.424      0.260               0.269
+             Weaponized Excess       78 0.025  0.015                 0.025                   1          0.443      0.260               0.346
+               Citational Play       82 0.021  0.011                 0.047                   1          0.377      0.273               0.280
+artist lists LGBTQ+ (3 groups)      144 0.021  0.005                 0.614                   1          0.574      0.480               0.243
+{
+  "final_k": 6,
+  "vocab": 1223,
+  "stability": {
+    "DMR (artist context)": {
+      "seed_pairwise_ARI": 0.1766350582502614,
+      "c_v_by_seed": [
+        0.3803,
+        0.4113,
+        0.3869,
+        0.4005,
+        0.4015,
+        0.4257,
+        0.4312,
+        0.3999,
+        0.4167,
+        0.3984
+      ]
+    },
+    "LDA (lyrics only)": {
+      "seed_pairwise_ARI": 0.16447076158207516,
+      "c_v_by_seed": [
+        0.4204,
+        0.3973,
+        0.3971,
+        0.3918,
+        0.3699,
+        0.4288,
+        0.4108,
+        0.41,
+        0.4279,
+        0.3882
+      ]
+    },
+    "ARI_DMR_vs_LDA_seed_1": 0.5958462912020337
+  },
+  "artist_clumping": {
+    "DMR (artist context)": {
+      "same_artist_same_topic": 0.33666666666666667,
+      "chance": 0.16884666666666667,
+      "perm_p": 0.000999000999000999
+    },
+    "LDA (lyrics only)": {
+      "same_artist_same_topic": 0.28,
+      "chance": 0.15822333333333333,
+      "perm_p": 0.000999000999000999
+    }
+  },
+  "mean_axial_AMI": {
+    "DMR": 0.01884547564692626,
+    "LDA": 0.019470944494011364
+  },
+  "artist_context_AMI": {
+    "DMR": 0.00998506178475072,
+    "LDA": 0.004587330826181649
+  }
+}

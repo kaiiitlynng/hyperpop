@@ -1,6 +1,15 @@
-"""Unsupervised LDA topic model of the hyperpop lyrics, compared with axial_codes.
+"""Code-free topic model of the hyperpop lyrics, with the artist's listed LGBTQ+ context.
 
-Run from anywhere: python results/topic_model/run_topic_model.py [--sweep-only]
+python results/topic_model/run_topic_model.py [--sweep-only]
+
+The model sees only each song's lyrics and its artist's listed gender identity and sexual
+orientation. It never reads the initial, focused or axial codes, or the codebook's context
+rules. The v5 axial codes are loaded after the model is fit, only to evaluate it.
+
+Model: Dirichlet-multinomial regression (DMR; Mimno & McCallum 2008). The topics are learned
+from the lyrics, as in LDA; the artist's context group shifts the prior on how common each
+topic is in that group's songs. The same Gibbs sampler without the context (plain LDA) is
+run alongside as the baseline, so differences between the two come from the context alone.
 """
 import argparse
 import json
@@ -16,34 +25,36 @@ import matplotlib.pyplot as plt
 import nltk
 import numpy as np
 import pandas as pd
+import tomotopy as tp
 from gensim import corpora
-from gensim.models import CoherenceModel, LdaModel
+from gensim.models import CoherenceModel
 from nltk.corpus import stopwords
 from sklearn.metrics import adjusted_mutual_info_score, adjusted_rand_score, normalized_mutual_info_score
 
 OUT = Path(__file__).resolve().parent
 ROOT = OUT.parents[1]
+MODEL_COLUMNS = ["artist", "track", "lyrics", "artist_gender_identity", "artist_sexual_orientation"]
 SEED = 1
 K_VALUES = [4, 6, 8, 10, 12, 15]
-PASSES = 50
+ITERATIONS, BURN_IN = 1000, 100
+ALPHA, ETA, SIGMA = 0.1, 0.01, 1.0
 NO_BELOW, NO_ABOVE = 3, 0.5
 THRESHOLD = 0.3
+NO_TEXT = "no usable text"
+SWEEP_SEEDS = range(1, 6)
 STABILITY_SEEDS = range(1, 11)
+PERMUTATIONS = 1000
 
 # Set after reading the sweep. Keys are topic ids at FINAL_K with SEED.
-FINAL_K = 10
+FINAL_K = 6
 # topic id: (suggested label, word that must stay in the topic's top 15)
 LABELS = {
-    0: ("Pop life & keeping up", "pop"),
-    1: ("Punches & promises", "punch"),
-    2: ("Night & time", "night"),
-    3: ("Thinking & dancing (French-mixed)", "c'est"),
-    4: ("Party & profanity", "party"),
-    5: ("Loneliness & wanting", "lonely"),
-    6: ("Baby & crazy", "crazy"),
-    7: ("Love & falling", "love"),
-    8: ("Begging & hating", "begging"),
-    9: ("Kill & bitch bravado", "kill"),
+    0: ("Speed, blood & falling", "blood"),
+    1: ("Bravado & profanity", "bitch"),
+    2: ("Love & desire", "love"),
+    3: ("Partying, wishing & the world", "world"),
+    4: ("Promises & begging (multilingual)", "c'est"),
+    5: ("Time, night & hating", "night"),
 }
 
 BOILERPLATE = {"read", "more", "user-contributed", "creative", "commons", "last.fm", "lastfm"}
@@ -97,145 +108,194 @@ def build_docs(df, use_titles=True):
 
 
 def build_corpus(docs):
+    """Same vocabulary filter as before; returns each song's tokens restricted to the kept vocabulary."""
     dictionary = corpora.Dictionary(docs)
     dictionary.filter_extremes(no_below=NO_BELOW, no_above=NO_ABOVE, keep_n=None)
-    return dictionary, [dictionary.doc2bow(d) for d in docs]
+    kept = [[t for t in d if t in dictionary.token2id] for d in docs]
+    return dictionary, kept
 
 
-def fit(corpus, dictionary, k, seed=SEED):
-    return LdaModel(corpus=corpus, id2word=dictionary, num_topics=k, passes=PASSES, alpha="auto", random_state=seed)
+def artist_context(df):
+    """The artist's listed identity, grouped. Taken from the two descriptor columns only."""
+    groups = []
+    for gender, orientation in zip(df.artist_gender_identity, df.artist_sexual_orientation):
+        gender = gender if isinstance(gender, str) else ""
+        if "trans" in gender or "nonbinary" in gender:
+            groups.append("trans/nonbinary")
+        elif isinstance(orientation, str) and orientation.strip():
+            groups.append("LGB+ (orientation only)")
+        else:
+            groups.append("none listed")
+    return np.array(groups)
 
 
-def topic_matrix(model, corpus):
-    out = np.zeros((len(corpus), model.num_topics))
-    for i, bow in enumerate(corpus):
-        for t, p in model.get_document_topics(bow, minimum_probability=0.0):
-            out[i, t] = p
+def fit(tokens, k, seed=SEED, context=None):
+    """DMR when context is given, otherwise LDA, with the same sampler and settings.
+    Songs with no tokens left are not added; topic_matrix gives them NaN rows."""
+    if context is None:
+        model = tp.LDAModel(k=k, alpha=ALPHA, eta=ETA, seed=seed)
+        for words in tokens:
+            if words:
+                model.add_doc(words)
+    else:
+        model = tp.DMRModel(k=k, alpha=ALPHA, eta=ETA, sigma=SIGMA, seed=seed)
+        for words, group in zip(tokens, context):
+            if words:
+                model.add_doc(words, metadata=group)
+    model.usable = np.array([bool(w) for w in tokens])
+    model.burn_in = BURN_IN
+    model.train(ITERATIONS, workers=1)
+    return model
+
+
+def topic_matrix(model):
+    out = np.full((len(model.usable), model.k), np.nan)
+    out[model.usable] = [doc.get_topic_dist() for doc in model.docs]
     return out
 
 
-def coherence(model, docs, dictionary):
-    return CoherenceModel(model=model, texts=docs, dictionary=dictionary, coherence="c_v", topn=10,
-                          processes=1).get_coherence()
+def dominant(probs):
+    """Dominant topic id per song, -1 for a song with no usable text."""
+    return np.where(np.isnan(probs).any(1), -1, np.nan_to_num(probs, nan=-1).argmax(1))
 
 
-def sweep(docs, dictionary, corpus, names):
+def facet_labels(probs, ids):
+    dom, top = dominant(probs), np.nan_to_num(probs, nan=0).max(1)
+    return np.array([NO_TEXT if d < 0 else ids[d] if p >= THRESHOLD else "mixed" for d, p in zip(dom, top)])
+
+
+def top_words(model, t, n=10):
+    return [w for w, _ in model.get_topic_words(t, top_n=n)]
+
+
+def coherence(model, tokens, dictionary):
+    topics = [top_words(model, t) for t in range(model.k)]
+    return CoherenceModel(topics=topics, texts=tokens, dictionary=dictionary, coherence="c_v", processes=1).get_coherence()
+
+
+def mean_pairwise_ari(assignments):
+    return float(np.mean([adjusted_rand_score(a, b) for a, b in combinations(assignments, 2)]))
+
+
+def sweep(tokens, dictionary, context, names):
     rows = []
     for k in K_VALUES:
-        model = fit(corpus, dictionary, k)
-        probs = topic_matrix(model, corpus)
-        dom, top = probs.argmax(1), probs.max(1)
-        sizes = np.bincount(dom, minlength=k)
-        rows.append({"k": k, "c_v": coherence(model, docs, dictionary), "share_assigned": float((top >= THRESHOLD).mean()),
-                     "smallest_topic": int(sizes.min()), "largest_topic": int(sizes.max())})
-        print(f"\n=== k={k} c_v={rows[-1]['c_v']:.4f} assigned={rows[-1]['share_assigned']:.2f}")
-        for t in range(k):
-            print(f"topic {t} (n={sizes[t]}): " + " ".join(w for w, _ in model.show_topic(t, topn=10)))
-            for i in probs[:, t].argsort()[::-1][:3]:
-                print(f"      {probs[i, t]:.2f} {names[i]}")
+        for variant, ctx in (("DMR (artist context)", context), ("LDA (lyrics only)", None)):
+            runs = [fit(tokens, k, s, ctx) for s in SWEEP_SEEDS]
+            model, probs = runs[0], topic_matrix(runs[0])
+            dom, top = dominant(probs), np.nan_to_num(probs, nan=0).max(1)
+            sizes = np.bincount(dom[dom >= 0], minlength=k)
+            rows.append({"k": k, "model": variant, "c_v": coherence(model, tokens, dictionary),
+                         "seed_pairwise_ARI": mean_pairwise_ari([dominant(topic_matrix(m)) for m in runs]),
+                         "share_assigned": float((top >= THRESHOLD).mean()),
+                         "smallest_topic": int(sizes.min()), "largest_topic": int(sizes.max())})
+            print(f"\n=== {variant} k={k} c_v={rows[-1]['c_v']:.3f} ARI={rows[-1]['seed_pairwise_ARI']:.3f}")
+            if ctx is not None:
+                for t in range(k):
+                    print(f"topic {t} (n={sizes[t]}): " + " ".join(top_words(model, t)))
+                    for i in np.nan_to_num(probs[:, t], nan=-1).argsort()[::-1][:3]:
+                        print(f"      {probs[i, t]:.2f} {names[i]}")
     table = pd.DataFrame(rows)
     table.to_csv(OUT / "k_sweep.csv", index=False)
-    print("\n" + table.to_string(index=False))
+    print("\n" + table.round(3).to_string(index=False))
 
 
-def split_codes(value):
-    return [c.strip() for c in str(value).split(";") if c.strip()]
+def block_permutations(labels, artists, n=PERMUTATIONS):
+    """Shuffle labels by artist block: each artist's songs move together, keeping within-artist clumping."""
+    rng = np.random.default_rng(SEED)
+    blocks = [np.flatnonzero(artists == a) for a in pd.unique(artists)]
+    sizes = {len(b) for b in blocks}
+    assert len(sizes) == 1, "block permutation needs the same number of songs per artist"
+    for _ in range(n):
+        order = rng.permutation(len(blocks))
+        out = np.empty_like(labels)
+        for target, source in zip(blocks, order):
+            out[target] = labels[blocks[source]]
+        yield out
 
 
-def compare_axial(df, facet, ids, probs, names, order):
-    codes = sorted({c for v in df.axial_codes for c in split_codes(v)})
-    has = pd.DataFrame({c: df.axial_codes.map(lambda v: c in split_codes(v)) for c in codes})
-    crosstab = pd.DataFrame({t: has[(facet == t).values].sum() for t in order})
+def score(truth, facet, artists):
+    ami = adjusted_mutual_info_score(truth, facet)
+    null = [adjusted_mutual_info_score(truth, p) for p in block_permutations(facet, artists)]
+    return ami, (1 + sum(n >= ami for n in null)) / (PERMUTATIONS + 1)
+
+
+def artist_clumping(facet, artists):
+    """Share of same-artist song pairs that share a topic, against artist-blind shuffles."""
+    def same(lab):
+        hits = pairs = 0
+        for a in pd.unique(artists):
+            values = lab[artists == a]
+            pairs += len(values) * (len(values) - 1) // 2
+            hits += sum(int(x == y) for x, y in combinations(values, 2))
+        return hits / pairs
+    observed = same(facet)
+    rng = np.random.default_rng(SEED)
+    null = [same(rng.permutation(facet)) for _ in range(PERMUTATIONS)]
+    return {"same_artist_same_topic": observed, "chance": float(np.mean(null)),
+            "perm_p": (1 + sum(n >= observed for n in null)) / (PERMUTATIONS + 1)}
+
+
+def load_axial_codes_for_evaluation(df):
+    """Read only after the model is fit. Returns one row per song, one boolean column per v5 axial code."""
+    coded = pd.read_csv(ROOT / "collection.csv", encoding="utf-8-sig", usecols=["artist", "track", "focused_code_keys"])
+    assert (coded.artist.values == df.artist.values).all() and (coded.track.astype(str).values == df.track.astype(str).values).all()
+    book = pd.read_csv(ROOT / "coding/codebook_v5.csv", encoding="utf-8-sig").set_index("code")
+    axial = coded.focused_code_keys.str.split().map(lambda fs: {book.rolls_up_to[f] for f in fs})
+    codes = list(book[book.level == "axial"].index)
+    return pd.DataFrame({c: axial.map(lambda a: c in a) for c in codes})
+
+
+def evaluate(df, facet, order, context, has, artists, prefix):
+    crosstab = pd.DataFrame({t: has[(facet == t)].sum() for t in order})
     crosstab.index.name = "axial_code"
-    crosstab.to_csv(OUT / "crosstab_axial_codes.csv")
+    crosstab.loc["Artist: trans/nonbinary"] = [int(((facet == t) & (context == "trans/nonbinary")).sum()) for t in order]
+    crosstab.loc["Artist: LGB+ (orientation only)"] = [int(((facet == t) & (context == "LGB+ (orientation only)")).sum())
+                                                       for t in order]
+    crosstab.to_csv(OUT / f"{prefix}crosstab.csv")
 
+    rows = []
+    for c in has.columns:
+        truth = has[c].values.astype(int)
+        ami, p = score(truth, facet, artists)
+        share = pd.Series(truth).groupby(facet).mean()
+        best = share.drop(["mixed", NO_TEXT], errors="ignore").idxmax()
+        counts = pd.Series(truth).groupby(facet).sum()
+        rows.append({"target": c, "n_songs": int(truth.sum()), "NMI": normalized_mutual_info_score(truth, facet),
+                     "AMI": ami, "perm_p_artist_blocks": p, "most_enriched_topic": best,
+                     "enriched_rate": float(share[best]), "base_rate": float(truth.mean()),
+                     "share_in_one_topic": float(counts.max() / max(1, counts.sum()))})
+    ami, p = score(context, facet, artists)
+    lgbtq = (context != "none listed").astype(int)
+    share = pd.Series(lgbtq).groupby(facet).mean()
+    best = share.drop(["mixed", NO_TEXT], errors="ignore").idxmax()
+    rows.append({"target": "artist lists LGBTQ+ (3 groups)", "n_songs": int(lgbtq.sum()),
+                 "NMI": normalized_mutual_info_score(context, facet), "AMI": ami, "perm_p_artist_blocks": p,
+                 "most_enriched_topic": best, "enriched_rate": float(share[best]), "base_rate": float(lgbtq.mean()),
+                 "share_in_one_topic": float(pd.Series(lgbtq).groupby(facet).sum().max() / lgbtq.sum())})
+    scores = pd.DataFrame(rows)
+    scores.to_csv(OUT / f"{prefix}facet_scores.csv", index=False)
+    return scores, crosstab
+
+
+def heatmap(crosstab, facet, order, path):
     share = crosstab / [max(1, int((facet == t).sum())) for t in order]
-    fig, ax = plt.subplots(figsize=(1.6 * len(order) + 6, 7))
+    fig, ax = plt.subplots(figsize=(1.5 * len(order) + 6, 8))
     im = ax.imshow(share.values, cmap="Blues", vmin=0, vmax=1, aspect="auto")
+    ax.axhline(len(share) - 2.5, color="black", lw=1.5)
     ax.set_xticks(range(len(order)), [f"{t}\n(n={int((facet == t).sum())})" for t in order], rotation=35, ha="right")
-    ax.set_yticks(range(len(codes)), [c.split(":")[0] for c in codes])
-    for y in range(len(codes)):
+    ax.set_yticks(range(len(share)), list(share.index))
+    for y in range(len(share)):
         for x in range(len(order)):
             v = share.values[y, x]
-            ax.text(x, y, f"{crosstab.values[y, x]}\n{v:.0%}", ha="center", va="center", fontsize=8,
+            ax.text(x, y, f"{crosstab.values[y, x]}\n{v:.0%}", ha="center", va="center", fontsize=7,
                     color="white" if v > 0.55 else "black")
-    ax.set_title("Songs with each axial code, by topic facet (count and share of topic)")
+    ax.set_title("Lyrics + artist-context topics (DMR): v5 axial codes and artist context per topic\n"
+                 "(codes were not used to fit the model)")
     fig.colorbar(im, label="share of topic's songs")
     fig.tight_layout()
-    fig.savefig(OUT / "crosstab_axial_codes.png", dpi=150)
+    fig.savefig(path, dpi=150)
     plt.close(fig)
-
-    rng = np.random.default_rng(SEED)
-    rows = []
-    for c in codes:
-        truth = has[c].values.astype(int)
-        nmi = normalized_mutual_info_score(truth, facet)
-        null = [normalized_mutual_info_score(rng.permutation(truth), facet) for _ in range(1000)]
-        best = max((t for t in order if t != "mixed"), key=lambda t: share.loc[c, t])
-        counts = crosstab.loc[c]
-        rows.append({"axial_code": c, "n_items": int(truth.sum()), "NMI": nmi,
-                     "ARI": adjusted_rand_score(truth, facet), "AMI": adjusted_mutual_info_score(truth, facet),
-                     "null_NMI_mean": float(np.mean(null)),
-                     "perm_p": (1 + sum(n >= nmi for n in null)) / 1001,
-                     "purity_top_topic_share": float(counts.max() / counts.sum()), "top_topic": counts.idxmax(),
-                     "most_enriched_topic": best, "enriched_rate": float(share.loc[c, best]),
-                     "base_rate": float(truth.mean())})
-    scores = pd.DataFrame(rows)
-    scores.to_csv(OUT / "facet_scores.csv", index=False)
-
-    first = df.axial_codes.map(lambda v: split_codes(v)[0])
-    overall = {"first_listed_axial_code": {
-        "NMI": normalized_mutual_info_score(first, facet), "ARI": adjusted_rand_score(first, facet),
-        "AMI": adjusted_mutual_info_score(first, facet)}}
-    (OUT / "facet_scores_overall.json").write_text(json.dumps(overall, indent=2))
-
-    top_rows = []
-    for t in range(probs.shape[1]):
-        for rank, i in enumerate(probs[:, t].argsort()[::-1][:5], 1):
-            top_rows.append({"topic_id": t, "topic_facet": ids[t], "rank": rank, "prob": probs[i, t], "item": names[i],
-                             "axial_codes": df.axial_codes.iloc[i]})
-    pd.DataFrame(top_rows).to_csv(OUT / "top_items_by_topic.csv", index=False)
-    print(scores.round(3).to_string(index=False))
-    print(overall)
-    print(crosstab.to_string())
-
-
-def stability(df, docs, dictionary, corpus):
-    rows, assignments = [], []
-    for seed in STABILITY_SEEDS:
-        model = fit(corpus, dictionary, FINAL_K, seed)
-        assignments.append(topic_matrix(model, corpus).argmax(1))
-        rows.append({"seed": seed, "c_v": coherence(model, docs, dictionary)})
-    for row, a in zip(rows, assignments):
-        row["ARI_vs_seed_1"] = adjusted_rand_score(assignments[0], a)
-    pairwise = [adjusted_rand_score(a, b) for a, b in combinations(assignments, 2)]
-    pd.DataFrame(rows).to_csv(OUT / "stability.csv", index=False)
-    axial = []
-    rng = np.random.default_rng(SEED)
-    for seed, a in zip(STABILITY_SEEDS, assignments):
-        for c in sorted({c for v in df.axial_codes for c in split_codes(v)}):
-            truth = df.axial_codes.map(lambda v: c in split_codes(v)).values.astype(int)
-            nmi = normalized_mutual_info_score(truth, a)
-            null = [normalized_mutual_info_score(rng.permutation(truth), a) for _ in range(500)]
-            axial.append({"seed": seed, "axial_code": c, "NMI": nmi, "AMI": adjusted_mutual_info_score(truth, a),
-                          "perm_p": (1 + sum(n >= nmi for n in null)) / 501})
-    axial = pd.DataFrame(axial)
-    axial.to_csv(OUT / "stability_axial.csv", index=False)
-    print(axial.groupby("axial_code").agg(mean_AMI=("AMI", "mean"), seeds_p_below_05=("perm_p", lambda x: (x < .05).sum())).round(3).to_string())
-    print(pd.DataFrame(rows).round(3).to_string(index=False))
-    print(f"mean pairwise ARI across seeds: {np.mean(pairwise):.3f}")
-    return float(np.mean(pairwise))
-
-
-def title_sensitivity(df, main_dom):
-    docs = build_docs(df, use_titles=False)
-    dictionary, corpus = build_corpus(docs)
-    model = fit(corpus, dictionary, FINAL_K)
-    result = {"vocab_size": len(dictionary), "c_v": coherence(model, docs, dictionary),
-              "ARI_vs_main_run": adjusted_rand_score(main_dom, topic_matrix(model, corpus).argmax(1)),
-              "topics": [[w for w, _ in model.show_topic(t, topn=10)] for t in range(FINAL_K)]}
-    (OUT / "sensitivity_no_title_stopwords.json").write_text(json.dumps(result, indent=2, ensure_ascii=False))
-    print({k: v for k, v in result.items() if k != "topics"})
 
 
 def main():
@@ -247,50 +307,90 @@ def main():
     for package in ("stopwords", "punkt", "punkt_tab"):
         nltk.download(package, quiet=True)
 
-    df = pd.read_csv(ROOT / "collection.csv", encoding="utf-8-sig")
-    print(df.dtypes.to_string())
-    print(df.sample(3, random_state=SEED).to_string(max_colwidth=60))
+    df = pd.read_csv(ROOT / "collection.csv", encoding="utf-8-sig", usecols=MODEL_COLUMNS)
     names = (df.artist + " - " + df.track.astype(str)).tolist()
+    artists = df.artist.values
+    context = artist_context(df)
+    print(pd.Series(context).value_counts().to_string())
 
-    docs = build_docs(df)
-    dictionary, corpus = build_corpus(docs)
-    lengths = np.array([sum(n for _, n in bow) for bow in corpus])
+    tokens = build_docs(df)
+    dictionary, tokens = build_corpus(tokens)
+    lengths = np.array([len(t) for t in tokens])
+    print("no tokens left:", [names[i] for i in np.flatnonzero(lengths == 0)])
     print(f"vocab={len(dictionary)} tokens/doc median={np.median(lengths)} min={lengths.min()} under20={(lengths < 20).sum()}")
-    sweep(docs, dictionary, corpus, names)
+    sweep(tokens, dictionary, context, names)
     if args.sweep_only or FINAL_K is None:
         return
 
-    model = fit(corpus, dictionary, FINAL_K)
+    model = fit(tokens, FINAL_K, context=context)
     assert set(LABELS) == set(range(FINAL_K)), "LABELS must cover every topic"
     for t, (label, anchor) in LABELS.items():
-        top = [w for w, _ in model.show_topic(t, topn=15)]
-        assert anchor in top, f"topic {t} ({label}) lost its anchor word {anchor!r}: relabel before saving"
-    probs = topic_matrix(model, corpus)
-    dom, top_p = probs.argmax(1), probs.max(1)
+        assert anchor in top_words(model, t, 15), f"topic {t} ({label}) lost its anchor word {anchor!r}: relabel"
+    probs = topic_matrix(model)
+    dom, top_p = dominant(probs), np.nan_to_num(probs, nan=0).max(1)
     ids = {t: label for t, (label, _) in LABELS.items()}
-    assigned = top_p >= THRESHOLD
-    facet = np.array([ids[t] if a else "mixed" for t, a in zip(dom, assigned)])
+    assigned = (top_p >= THRESHOLD) & (dom >= 0)
+    facet = facet_labels(probs, ids)
+    order = [ids[t] for t in range(FINAL_K)] + [x for x in ("mixed", NO_TEXT) if x in set(facet)]
 
-    model.save(str(OUT / "lda_final.model"))
+    model.save(str(OUT / "dmr_final.bin"))
     dictionary.save(str(OUT / "dictionary.gensim"))
-    topics = [{"topic_id": t, "top_words": [{"word": w, "weight": float(p)} for w, p in model.show_topic(t, topn=15)],
-               "suggested_label": f"{ids[t]} (suggested)", "n_items": int(((dom == t) & assigned).sum())}
+    groups = list(model.metadata_dict)
+    lambdas = np.array(model.lambdas)  # k x groups: log prior weight of each topic in each group
+    effects = pd.DataFrame(lambdas, columns=groups, index=[ids[t] for t in range(FINAL_K)])
+    effects.index.name = "topic"
+    effects.to_csv(OUT / "context_effects.csv")
+    topics = [{"topic_id": t, "suggested_label": f"{ids[t]} (suggested)",
+               "top_words": [{"word": w, "weight": float(p)} for w, p in model.get_topic_words(t, top_n=15)],
+               "n_items": int(((dom == t) & assigned).sum()),
+               "prior_weight_by_artist_context": {g: round(float(effects.loc[ids[t], g]), 3) for g in groups}}
               for t in range(FINAL_K)]
     (OUT / "topics.json").write_text(json.dumps(topics, indent=2, ensure_ascii=False))
-    doc_topics = pd.DataFrame({"item_id": df.index, "artist": df.artist, "track": df.track, "dominant_topic": dom,
-                               "dominant_prob": top_p})
+    doc_topics = pd.DataFrame({"item_id": df.index, "artist": df.artist, "track": df.track,
+                               "artist_context": context, "dominant_topic": dom, "dominant_prob": top_p})
     for t in range(FINAL_K):
         doc_topics[f"topic_{t}"] = probs[:, t]
     doc_topics.to_csv(OUT / "doc_topics.csv", index=False)
     out = df.copy()
+    out["artist_context"] = context
     out["topic_facet"] = facet
-    out["topic_facet_id"] = [str(t) if a else "mixed" for t, a in zip(dom, assigned)]
+    out["topic_facet_id"] = [str(t) if a else f for t, a, f in zip(dom, assigned, facet)]
     out.to_csv(OUT / "collection_with_topics.csv", index=False, encoding="utf-8-sig")
+    top_rows = [{"topic_id": t, "topic_facet": ids[t], "rank": r, "prob": probs[i, t], "item": names[i],
+                 "artist_context": context[i]}
+                for t in range(FINAL_K) for r, i in enumerate(np.nan_to_num(probs[:, t], nan=-1).argsort()[::-1][:5], 1)]
+    pd.DataFrame(top_rows).to_csv(OUT / "top_items_by_topic.csv", index=False)
 
-    order = [ids[t] for t in range(FINAL_K)] + (["mixed"] if not assigned.all() else [])
-    compare_axial(df, pd.Series(facet), ids, probs, names, order)
-    stability(df, docs, dictionary, corpus)
-    title_sensitivity(df, dom)
+    # Stability, for the DMR and the lyrics-only baseline.
+    stability = {}
+    for variant, ctx in (("DMR (artist context)", context), ("LDA (lyrics only)", None)):
+        runs = [fit(tokens, FINAL_K, s, ctx) for s in STABILITY_SEEDS]
+        assignments = [dominant(topic_matrix(m)) for m in runs]
+        stability[variant] = {"seed_pairwise_ARI": mean_pairwise_ari(assignments),
+                              "c_v_by_seed": [round(coherence(m, tokens, dictionary), 4) for m in runs]}
+        if ctx is None:
+            baseline, baseline_dom = runs[0], assignments[0]
+    stability["ARI_DMR_vs_LDA_seed_1"] = adjusted_rand_score(dom, baseline_dom)
+    (OUT / "stability.json").write_text(json.dumps(stability, indent=2))
+
+    # Evaluation only: the codes are read here, after every model is fit.
+    has = load_axial_codes_for_evaluation(df)
+    scores, crosstab = evaluate(df, facet, order, context, has, artists, "")
+    heatmap(crosstab, facet, order, OUT / "crosstab_axial_codes.png")
+    base_facet = facet_labels(topic_matrix(baseline), {t: str(t) for t in range(FINAL_K)})
+    base_order = sorted(set(base_facet))
+    base_scores, _ = evaluate(df, base_facet, base_order, context, has, artists, "baseline_lda_")
+    clumping = {"DMR (artist context)": artist_clumping(facet, artists),
+                "LDA (lyrics only)": artist_clumping(base_facet, artists)}
+    summary = {"final_k": FINAL_K, "vocab": len(dictionary), "stability": stability, "artist_clumping": clumping,
+               "mean_axial_AMI": {"DMR": float(scores.AMI[:-1].mean()), "LDA": float(base_scores.AMI[:-1].mean())},
+               "artist_context_AMI": {"DMR": float(scores.AMI.iloc[-1]), "LDA": float(base_scores.AMI.iloc[-1])}}
+    (OUT / "summary.json").write_text(json.dumps(summary, indent=2))
+
+    print(effects.round(2).to_string())
+    print(scores.round(3).to_string(index=False))
+    print(base_scores.round(3).to_string(index=False))
+    print(json.dumps(summary, indent=2))
 
 
 if __name__ == "__main__":
