@@ -54,7 +54,28 @@
 .intro { font-size: 13px; line-height: 19px; }
 .intro + .intro { margin-top: 12px; }
 .tag-filter { margin-top: 32px; }
-.tag-filter .section-title { margin-bottom: 12px; }
+.tag-filter-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 24px;
+  margin-bottom: 12px;
+}
+.tag-filter .section-title { margin-bottom: 0; }
+.tag-clear {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.tag-clear:hover { background: var(--input-fill); color: var(--black); }
 .tag-group + .tag-group { margin-top: 14px; }
 .tag-category {
   margin-bottom: 6px;
@@ -63,7 +84,6 @@
   line-height: 14px;
   font-weight: 400;
 }
-.clear-filters { margin-top: 28px; }
 
 /* Tags: one colour per code, set inline as --tag */
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -216,6 +236,7 @@ button.tag[aria-pressed="true"]::before { content: "✓"; }
   .page { padding: 16px 16px 48px; }
   .sidebar { padding: 20px 16px 24px; }
   .tag { min-height: 36px; padding-inline: 12px; }
+  .tag-clear { width: 44px; height: 44px; margin: -10px -10px -10px 0; }
   .sort { margin-left: 0; width: 100%; }
   .sort select, .sort-direction { height: 44px; }
   .sort-direction { width: 44px; }

@@ -3,17 +3,22 @@ import './App.css'
 
 // Axial codes and DMR clusters, grouped for the sidebar filters. Names are lower case.
 const MY_CODES = [
-  { category: 'identity', codes: ['queer self-fashioning', 'spectacle & status', 'self-erasure'] },
-  { category: 'love', codes: ['love as damage', 'music as lifeline'] },
-  { category: 'excess', codes: ['hedonic coping', 'weaponized excess'] },
-  { category: 'culture', codes: ['genre borrowing', 'citational play', 'screen-mediated selves'] },
+  { category: 'context', codes: ['queer self-fashioning', 'genre borrowing'] },
+  {
+    category: 'content',
+    codes: [
+      'love as damage', 'music as lifeline',
+      'hedonic coping', 'weaponized excess', 'self-erasure', 'spectacle & status',
+      'citational play', 'screen-mediated selves',
+    ],
+  },
 ]
 const CLUSTERS = [
   { category: 'attitude', codes: ['bravado & profanity', 'speed, blood & falling'] },
   { category: 'romance', codes: ['love & desire', 'promises & begging (multilingual)'] },
   { category: 'mood', codes: ['partying, wishing & the world', 'time, night & hating'] },
 ]
-const ALL_TAGS = [...MY_CODES, ...CLUSTERS].flatMap((group) => group.codes)
+const ALL_TAGS = [...new Set([...MY_CODES, ...CLUSTERS].flatMap((group) => group.codes))]
 // One distinct colour per tag, in ALL_TAGS order. Each passes 4.5:1 contrast with the dark text.
 const PALETTE = [
   '#ff8fcf', '#ffd23f', '#9fa8ff', '#ff6b6b', '#c58bff', '#ff9f43', '#7ee0c3', '#5ec8ff', '#d4f06b', '#c8a27a',
@@ -106,11 +111,6 @@ function App() {
     if (trackIndex !== null) goTo(null)
   }
 
-  const clearFilters = () => {
-    setSelectedCodes(new Set())
-    setSelectedClusters(new Set())
-  }
-
   const song = trackIndex === null ? null : songs[trackIndex]
 
   let content
@@ -152,11 +152,8 @@ function App() {
             hyperpop-tagged artists focuses instead on content and context:
             is there any cohesion lyrically? do identity and genre synthesis correlate to specific themes?
           </p>
-          <TagFilter title="my codes" groups={MY_CODES} selected={selectedCodes} onToggle={toggle(setSelectedCodes)} />
-          <TagFilter title="clusters" groups={CLUSTERS} selected={selectedClusters} onToggle={toggle(setSelectedClusters)} />
-          {(selectedCodes.size > 0 || selectedClusters.size > 0) && (
-            <button type="button" className="button clear-filters" onClick={clearFilters}>Clear filters</button>
-          )}
+          <TagFilter title="codes" groups={MY_CODES} selected={selectedCodes} onToggle={toggle(setSelectedCodes)} onClear={() => setSelectedCodes(new Set())} />
+          <TagFilter title="clusters" groups={CLUSTERS} selected={selectedClusters} onToggle={toggle(setSelectedClusters)} onClear={() => setSelectedClusters(new Set())} />
         </aside>
         <main className="page">{content}</main>
       </div>
@@ -202,10 +199,19 @@ function Tag({ tag, selected, onToggle }) {
   )
 }
 
-function TagFilter({ title, groups, selected, onToggle }) {
+function TagFilter({ title, groups, selected, onToggle, onClear }) {
   return (
     <section className="tag-filter">
-      <h2 className="section-title">{title}</h2>
+      <div className="tag-filter-header">
+        <h2 className="section-title">{title}</h2>
+        {selected.size > 0 && (
+          <button type="button" className="tag-clear" aria-label={`Clear ${title} selection`} onClick={onClear}>
+            <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
+              <path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+            </svg>
+          </button>
+        )}
+      </div>
       {groups.map(({ category, codes }) => (
         <div className="tag-group" key={category}>
           <h3 className="tag-category">{category}</h3>
@@ -336,7 +342,7 @@ function TrackPage({ songs, index, order, onNavigate, onBack }) {
           {song.listeners && <div><dt>Artist listeners</dt><dd>{formatCount(song.listeners)}</dd></div>}
           {song.playcount && <div><dt>Track plays</dt><dd>{formatCount(song.playcount)}</dd></div>}
         </dl>
-        <TagSection title="my codes" tags={themesOf(song)} empty="Not coded." />
+        <TagSection title="codes" tags={themesOf(song)} empty="Not coded." />
         <TagSection title="clusters" tags={song.cluster ? [song.cluster] : []} empty="No single cluster." />
       </section>
 
