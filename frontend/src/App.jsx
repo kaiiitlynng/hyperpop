@@ -91,7 +91,7 @@ function App() {
   let content
   if (loadError) content = <p className="status-message" role="alert">Error: {loadError}</p>
   else if (!songs.length) content = <p className="status-message" role="status">Loading...</p>
-  else if (song) content = <TrackPage key={trackIndex} songs={songs} index={trackIndex} onNavigate={goTo} onSearch={search} />
+  else if (song) content = <TrackPage key={trackIndex} songs={songs} index={trackIndex} onNavigate={goTo} onSearch={search} onBack={() => goTo(null)} />
   else content = <IndexPage songs={songs} query={query} codes={selectedCodes} clusters={selectedClusters} onNavigate={goTo} />
 
   return (
@@ -222,7 +222,7 @@ function TagSection({ title, tags, empty }) {
 
 const formatCount = (value) => Number(value).toLocaleString()
 
-function TrackPage({ songs, index, onNavigate, onSearch }) {
+function TrackPage({ songs, index, onNavigate, onSearch, onBack }) {
   const song = songs[index]
   const total = songs.length
   const moreTracks = songs
@@ -239,6 +239,7 @@ function TrackPage({ songs, index, onNavigate, onSearch }) {
       </div>
 
       <header className="release-title">
+        <button type="button" className="button back-button" onClick={onBack}>← Back</button>
         <h1>{song.track}</h1>
         <p>by <AppLink href="/" onNavigate={() => onSearch(song.artist)}>{song.artist}</AppLink></p>
       </header>
