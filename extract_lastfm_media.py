@@ -18,9 +18,11 @@ PLACEHOLDER_IMAGE = "2a96cbd8b46e442fc41c2b86b821562f"
 CODING_FIELDS = ("lyric_basis", "axial_codes")
 # Topic facets that are not a cluster.
 NO_CLUSTER = {"mixed", "no usable text"}
-# Covers chosen by hand: (artist, track) -> the album by that artist whose cover to use.
+# Covers chosen by hand: (artist, track) -> the album by that artist whose cover to use, looked up on
+# Last.fm, or (album, image URL) to set the cover directly.
 COVER_OVERRIDES = {
-    ("Namasenda", "☆ (feat. Oklou)"): "Unlimited Ammo",
+    ("Namasenda", "☆ (feat. Oklou)"): (
+        "Unlimited Ammo", "https://lastfm-img.freetls.fastly.net/i/u/500x500/2041378b187237de7487e9a8ebb50e78.jpg"),
     ("Dylan Brady", "314 (feat. Night Lovell)"): "All I Ever Wanted",
     ("CAKE POP", "Almost Famous"): "Cake Pop 2",
 }
@@ -188,7 +190,9 @@ def main():
                 print(f"no artist link for {row['artist']}: {detail}")
                 media = {**media, "artist_lastfm_url": ""}
         override = COVER_OVERRIDES.get((row["artist"], row["track"]))
-        if override:
+        if isinstance(override, tuple):
+            media = {**media, "album": override[0], "cover_url": override[1]}
+        elif override:
             try:
                 found = album_cover(api_key, row["artist"], override)
             except requests.RequestException as error:
