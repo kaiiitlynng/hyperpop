@@ -128,7 +128,8 @@ button.tag[aria-pressed="true"]::before { content: "✓"; }
   align-items: start;
 }
 .release-title { grid-area: title; min-height: 47px; padding: 0 0 15px; overflow-wrap: anywhere; }
-.back-button { margin-bottom: 20px; }
+.back-button { margin-bottom: 20px; padding-inline: 0; border-color: transparent; background: transparent; }
+.back-button:hover { background: transparent; color: var(--black); text-decoration: underline; }
 .release-title h1 { margin: -4px 0 8px; font-size: 28px; line-height: 28px; font-weight: 400; }
 .release-title p { font-size: 14px; line-height: 15px; }
 .release-main { grid-area: main; min-width: 0; }
