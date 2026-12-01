@@ -92,6 +92,7 @@ def fetch_media(api_key, row):
         "cover_url": largest_image(album.get("image", [])),
         "artist_image_url": largest_image(artist.get("image", [])),
         "lastfm_url": track.get("url", ""),
+        "artist_lastfm_url": artist.get("url", ""),
         "listeners": artist.get("stats", {}).get("listeners", ""),
         "playcount": track.get("playcount", ""),
     }
@@ -110,6 +111,7 @@ def build_song(row, media, cluster):
         "cover_url": media["cover_url"],
         "artist_image_url": "" if PLACEHOLDER_IMAGE in artist_image else artist_image,
         "lastfm_url": media["lastfm_url"],
+        "artist_lastfm_url": media["artist_lastfm_url"],
         "listeners": media["listeners"],
         "playcount": media["playcount"],
     }
@@ -143,7 +145,8 @@ def main():
     if output_path.exists():
         known = {song_key(song): song for song in json.loads(output_path.read_text(encoding="utf-8"))}
 
-    empty = dict.fromkeys(("album", "cover_url", "artist_image_url", "lastfm_url", "listeners", "playcount"), "")
+    empty = dict.fromkeys(("album", "cover_url", "artist_image_url", "lastfm_url", "artist_lastfm_url", "listeners",
+                          "playcount"), "")
     songs = []
     for index, row in enumerate(rows, 1):
         media = known.get(song_key(row))
@@ -157,6 +160,15 @@ def main():
                 media = empty
             else:
                 print(f"[{index}/{len(rows)}] {row['artist']} - {row['track']}")
+        if media is not empty and not media.get("artist_lastfm_url"):
+            # Songs built before artist links were stored; artist.getInfo is usually cached.
+            try:
+                artist = lastfm_request(api_key, "artist.getInfo", artist=row["artist"]).get("artist", {})
+                media = {**media, "artist_lastfm_url": artist.get("url", "")}
+            except (requests.RequestException, RuntimeError) as error:
+                detail = error if isinstance(error, RuntimeError) else type(error).__name__
+                print(f"no artist link for {row['artist']}: {detail}")
+                media = {**media, "artist_lastfm_url": ""}
         if not media.get("cover_url"):
             try:
                 found = discography_cover(api_key, row, media.get("album", ""))

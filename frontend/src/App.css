@@ -180,14 +180,14 @@ button.tag[aria-pressed="true"]::before { content: "✓"; }
 
 .section-title { margin-bottom: 7px; font-size: 14px; line-height: 15px; font-weight: 700; }
 .lyrics { white-space: pre-line; overflow-wrap: anywhere; }
-.cover-links { display: flex; gap: 16px; margin-top: 15px; font-weight: 700; }
+.cover-lastfm { display: block; }
+.cover-lastfm:hover .cover { opacity: 0.85; }
 .metadata > div { display: flex; gap: 12px; }
 .metadata > div + div { margin-top: 4px; }
 .metadata dt { flex: 0 0 104px; color: var(--text-secondary); }
 .metadata dd { min-width: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
 .codes { margin-top: 24px; overflow-wrap: anywhere; }
-.artist-name { margin-bottom: 4px; }
-.artist-tracks { margin: 21px 0 36px; }
+.artist-tracks { margin: 0 0 36px; }
 .artist-tracks li + li { margin-top: 12px; }
 
 /* The track page follows the width of the content column, not the window. */
@@ -222,10 +222,9 @@ button.tag[aria-pressed="true"]::before { content: "✓"; }
   .cover-grid, .artist-tracks ul { gap: 24px 16px; }
   .release { display: flex; flex-direction: column; align-items: stretch; gap: 24px; }
   .release-cover { margin: -16px -16px 0; }
-  .cover-links { margin: 0; padding: 0 16px; }
   .release-title { padding: 0; }
   .release-title p { line-height: 20px; }
-  .release-title a, .cover-links a {
+  .release-title a {
     display: inline-flex;
     align-items: center;
     min-height: 44px;

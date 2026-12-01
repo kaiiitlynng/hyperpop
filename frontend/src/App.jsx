@@ -114,7 +114,7 @@ function App() {
     // Previous/next follow the grid as currently searched and filtered, if this track is in it.
     const visible = visibleIndices(songs, query, selectedCodes, selectedClusters, sort)
     const order = visible.includes(trackIndex) ? visible : visibleIndices(songs, '', new Set(), new Set(), sort)
-    content = <TrackPage key={trackIndex} songs={songs} index={trackIndex} order={order} onNavigate={goTo} onSearch={search} onBack={() => goTo(null)} />
+    content = <TrackPage key={trackIndex} songs={songs} index={trackIndex} order={order} onNavigate={goTo} onBack={() => goTo(null)} />
   }
   else content = <IndexPage songs={songs} query={query} codes={selectedCodes} clusters={selectedClusters} sort={sort} onNavigate={goTo} />
 
@@ -141,7 +141,9 @@ function App() {
             and hip-hop. As a result, there is no cohesive hyperpop &lsquo;sound&rsquo;.
           </p>
           <p className="intro">
-            This collection of 300 songs from Last.fm hyperpop-tagged artists focuses instead on content and context:
+            This collection of 300 songs from{' '}
+            <a href="https://www.last.fm/tag/hyperpop" target="_blank" rel="noreferrer">Last.fm</a>{' '}
+            hyperpop-tagged artists focuses instead on content and context:
             is there any cohesion lyrically? do identity and genre synthesis correlate to specific themes?
           </p>
           <TagFilter title="my codes" groups={MY_CODES} selected={selectedCodes} onToggle={toggle(setSelectedCodes)} />
@@ -283,7 +285,7 @@ function TagSection({ title, tags, empty }) {
 
 const formatCount = (value) => Number(value).toLocaleString()
 
-function TrackPage({ songs, index, order, onNavigate, onSearch, onBack }) {
+function TrackPage({ songs, index, order, onNavigate, onBack }) {
   const song = songs[index]
   const total = order.length
   const position = order.indexOf(index)
@@ -294,16 +296,21 @@ function TrackPage({ songs, index, order, onNavigate, onSearch, onBack }) {
   return (
     <article className="release">
       <div className="release-cover">
-        <Cover song={song} alt={`Cover art for ${song.album || song.track}`} />
-        {song.lastfm_url && (
-          <p className="cover-links"><a href={song.lastfm_url} target="_blank" rel="noreferrer">Open on Last.fm</a></p>
-        )}
+        {song.lastfm_url
+          ? (
+            <a className="cover-lastfm" href={song.lastfm_url} target="_blank" rel="noreferrer">
+              <Cover song={song} alt={`Cover art for ${song.album || song.track}. Open ${song.track} on Last.fm`} />
+            </a>
+          )
+          : <Cover song={song} alt={`Cover art for ${song.album || song.track}`} />}
       </div>
 
       <header className="release-title">
         <button type="button" className="button back-button" onClick={onBack}>← Back</button>
         <h1>{song.track}</h1>
-        <p>by <AppLink href="/" onNavigate={() => onSearch(song.artist)}>{song.artist}</AppLink></p>
+        <p>by {song.artist_lastfm_url
+          ? <a href={song.artist_lastfm_url} target="_blank" rel="noreferrer">{song.artist}</a>
+          : song.artist}</p>
       </header>
 
       <div className="release-main">
@@ -330,7 +337,6 @@ function TrackPage({ songs, index, order, onNavigate, onSearch, onBack }) {
       </section>
 
       <aside className="release-artist" aria-label={`More by ${song.artist}`}>
-        <h2 className="section-title artist-name">{song.artist}</h2>
         {moreTracks.length > 0 && (
           <div className="artist-tracks">
             <h2 className="section-title">More tracks</h2>
