@@ -1,6 +1,31 @@
 import { useEffect, useState } from 'react'
 import './App.css'
 
+// Axial codes and DMR clusters, grouped for the sidebar filters. Names are lower case.
+const MY_CODES = [
+  { category: 'identity', codes: ['queer self-fashioning', 'spectacle & status', 'self-erasure'] },
+  { category: 'love', codes: ['love as damage', 'music as lifeline'] },
+  { category: 'excess', codes: ['hedonic coping', 'weaponized excess'] },
+  { category: 'culture', codes: ['genre borrowing', 'citational play', 'screen-mediated selves'] },
+]
+const CLUSTERS = [
+  { category: 'attitude', codes: ['bravado & profanity', 'speed, blood & falling'] },
+  { category: 'romance', codes: ['love & desire', 'promises & begging (multilingual)'] },
+  { category: 'mood', codes: ['partying, wishing & the world', 'time, night & hating'] },
+]
+const ALL_TAGS = [...MY_CODES, ...CLUSTERS].flatMap((group) => group.codes)
+// One distinct colour per tag, in ALL_TAGS order. Each passes 4.5:1 contrast with the dark text.
+const PALETTE = [
+  '#ff8fcf', '#ffd23f', '#9fa8ff', '#ff6b6b', '#c58bff', '#ff9f43', '#7ee0c3', '#5ec8ff', '#d4f06b', '#c8a27a',
+  '#2ec4b6', '#8d99ae', '#b5838d', '#a3b18a', '#ffb4a2', '#90be6d',
+]
+const TAG_COLOR = Object.fromEntries(ALL_TAGS.map((tag, i) => [tag, PALETTE[i]]))
+
+const themesOf = (song) => (song.axial_codes || '')
+  .split(';')
+  .map((code) => code.split(':')[0].trim().toLowerCase())
+  .filter(Boolean)
+
 function trackIndexFromPath() {
   const match = window.location.pathname.match(/^\/track\/(\d+)$/)
   return match ? Number(match[1]) : null
@@ -11,6 +36,8 @@ function App() {
   const [trackIndex, setTrackIndex] = useState(trackIndexFromPath)
   const [query, setQuery] = useState('')
   const [loadError, setLoadError] = useState('')
+  const [selectedCodes, setSelectedCodes] = useState(() => new Set())
+  const [selectedClusters, setSelectedClusters] = useState(() => new Set())
 
   useEffect(() => {
     fetch('/data/songs.json')
@@ -30,7 +57,7 @@ function App() {
 
   useEffect(() => {
     const song = trackIndex === null ? null : songs[trackIndex]
-    document.title = song ? `${song.track} by ${song.artist} | Hyperpop archive` : 'Hyperpop archive'
+    document.title = song ? `${song.track} by ${song.artist} | Hyperpop Collection` : 'Hyperpop Collection'
   }, [songs, trackIndex])
 
   const goTo = (index) => {
@@ -44,13 +71,28 @@ function App() {
     if (trackIndex !== null) goTo(null)
   }
 
+  const toggle = (setSelected) => (tag) => {
+    setSelected((current) => {
+      const next = new Set(current)
+      if (next.has(tag)) next.delete(tag)
+      else next.add(tag)
+      return next
+    })
+    if (trackIndex !== null) goTo(null)
+  }
+
+  const clearFilters = () => {
+    setSelectedCodes(new Set())
+    setSelectedClusters(new Set())
+  }
+
   const song = trackIndex === null ? null : songs[trackIndex]
 
   let content
   if (loadError) content = <p className="status-message" role="alert">Error: {loadError}</p>
   else if (!songs.length) content = <p className="status-message" role="status">Loading...</p>
   else if (song) content = <TrackPage key={trackIndex} songs={songs} index={trackIndex} onNavigate={goTo} onSearch={search} />
-  else content = <IndexPage songs={songs} query={query} onNavigate={goTo} />
+  else content = <IndexPage songs={songs} query={query} codes={selectedCodes} clusters={selectedClusters} onNavigate={goTo} />
 
   return (
     <>
@@ -66,7 +108,21 @@ function App() {
           />
         </form>
       </header>
-      <main className="page">{content}</main>
+      <div className="layout">
+        <aside className="sidebar" aria-label="About and filters">
+          <p className="intro">
+            Hyperpop is an internet-born microgenre that pushes pop to extremes: pitch-shifted vocals, distorted bass
+            and maximal synths, borrowing from rap, emo, trance and club music. This collection holds 300 songs, three
+            from each of the top 100 artists on Last.fm&rsquo;s hyperpop tag, coded for what their lyrics are about.
+          </p>
+          <TagFilter title="my codes" groups={MY_CODES} selected={selectedCodes} onToggle={toggle(setSelectedCodes)} />
+          <TagFilter title="clusters" groups={CLUSTERS} selected={selectedClusters} onToggle={toggle(setSelectedClusters)} />
+          {(selectedCodes.size > 0 || selectedClusters.size > 0) && (
+            <button type="button" className="button clear-filters" onClick={clearFilters}>Clear filters</button>
+          )}
+        </aside>
+        <main className="page">{content}</main>
+      </div>
     </>
   )
 }
@@ -99,19 +155,51 @@ function CoverLink({ song, index, meta, onNavigate }) {
   )
 }
 
-function IndexPage({ songs, query, onNavigate }) {
+function Tag({ tag, selected, onToggle }) {
+  const style = { '--tag': TAG_COLOR[tag] ?? '#cccccc' }
+  if (!onToggle) return <span className="tag" style={style}>{tag}</span>
+  return (
+    <button type="button" className="tag" style={style} aria-pressed={selected} onClick={() => onToggle(tag)}>
+      {tag}
+    </button>
+  )
+}
+
+function TagFilter({ title, groups, selected, onToggle }) {
+  return (
+    <section className="tag-filter">
+      <h2 className="section-title">{title}</h2>
+      {groups.map(({ category, codes }) => (
+        <div className="tag-group" key={category}>
+          <h3 className="tag-category">{category}</h3>
+          <ul className="tags">
+            {codes.map((tag) => <li key={tag}><Tag tag={tag} selected={selected.has(tag)} onToggle={onToggle} /></li>)}
+          </ul>
+        </div>
+      ))}
+    </section>
+  )
+}
+
+function IndexPage({ songs, query, codes, clusters, onNavigate }) {
   const needle = query.trim().toLowerCase()
+  const filtered = codes.size > 0 || clusters.size > 0
+  // Any selected code within a section matches; both sections must match when both have selections.
   const matches = songs
     .map((song, index) => ({ song, index }))
     .filter(({ song }) => [song.track, song.artist, song.album].some((value) => value?.toLowerCase().includes(needle)))
+    .filter(({ song }) => codes.size === 0 || themesOf(song).some((code) => codes.has(code)))
+    .filter(({ song }) => clusters.size === 0 || clusters.has(song.cluster))
 
   return (
     <>
       <div className="index-heading">
-        <h1>{needle ? 'Search results' : 'All tracks'}</h1>
+        <h1>{needle ? 'Search results' : filtered ? 'Filtered tracks' : 'All tracks'}</h1>
         <p className="secondary" role="status">{matches.length} {matches.length === 1 ? 'track' : 'tracks'}</p>
       </div>
-      {matches.length === 0 && <p>No track, artist, or album matches “{query.trim()}”.</p>}
+      {matches.length === 0 && (
+        <p>{needle ? `No track, artist, or album matches “${query.trim()}”` : 'No tracks match'}{filtered ? ' with these filters.' : '.'}</p>
+      )}
       <ul className="cover-grid">
         {matches.map(({ song, index }) => (
           <li key={index}><CoverLink song={song} index={index} meta={song.artist} onNavigate={onNavigate} /></li>
@@ -121,13 +209,13 @@ function IndexPage({ songs, query, onNavigate }) {
   )
 }
 
-function Codes({ title, value }) {
-  const codes = (value || '').split(';').map((code) => code.trim()).filter(Boolean)
-  if (codes.length === 0) return null
+function TagSection({ title, tags, empty }) {
   return (
     <div className="codes">
       <h2 className="section-title">{title}</h2>
-      <ul>{codes.map((code) => <li key={code}>{code}</li>)}</ul>
+      {tags.length > 0
+        ? <ul className="tags">{tags.map((tag) => <li key={tag}><Tag tag={tag} /></li>)}</ul>
+        : <p className="secondary">{empty}</p>}
     </div>
   )
 }
@@ -174,9 +262,8 @@ function TrackPage({ songs, index, onNavigate, onSearch }) {
           {song.listeners && <div><dt>Artist listeners</dt><dd>{formatCount(song.listeners)}</dd></div>}
           {song.playcount && <div><dt>Track plays</dt><dd>{formatCount(song.playcount)}</dd></div>}
         </dl>
-        <Codes title="Themes" value={song.axial_codes} />
-        <Codes title="Focused codes" value={song.focused_codes} />
-        <Codes title="Initial codes" value={song.initial_codes} />
+        <TagSection title="my codes" tags={themesOf(song)} empty="Not coded." />
+        <TagSection title="clusters" tags={song.cluster ? [song.cluster] : []} empty="No single cluster." />
         {song.queer_reading && (
           <div className="codes">
             <h2 className="section-title">Queer reading</h2>

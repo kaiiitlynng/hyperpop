@@ -1,12 +1,13 @@
 :root {
   --white: #ffffff;
   --black: #222222;
-  --blue: #0cacd7;
+  --accent: #8ace00;
   --text-secondary: rgb(34 34 34 / 72%);
   --divider: rgb(34 34 34 / 10%);
   --input-fill: rgb(34 34 34 / 8%);
 
   --page: 975px;
+  --sidebar: 300px;
   --col-left: 376px;
   --col-middle: 350px;
   --col-right: 120px;
@@ -26,6 +27,7 @@ body { margin: 0; min-width: 320px; }
 h1, h2, p, dl, dd, ul { margin: 0; padding: 0; }
 ul { list-style: none; }
 a { color: inherit; }
+h3 { margin: 0; }
 button, input { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--black); outline-offset: 2px; }
 

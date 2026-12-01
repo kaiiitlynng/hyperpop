@@ -14,7 +14,9 @@ BASE_URL = "https://ws.audioscrobbler.com/2.0/"
 CACHE_DIR = Path("lastfm_cache")
 # Last.fm's blank star, returned when it has no image.
 PLACEHOLDER_IMAGE = "2a96cbd8b46e442fc41c2b86b821562f"
-CODING_FIELDS = ("lyric_basis", "initial_codes", "focused_codes", "axial_codes", "queer_reading")
+CODING_FIELDS = ("lyric_basis", "axial_codes", "queer_reading")
+# Topic facets that are not a cluster.
+NO_CLUSTER = {"mixed", "no usable text"}
 
 
 def lastfm_request(api_key, method, **params):
@@ -64,13 +66,14 @@ def fetch_media(api_key, row):
     }
 
 
-def build_song(row, media):
+def build_song(row, media, cluster):
     artist_image = media["artist_image_url"]
     return {
         "track": row["track"],
         "artist": row["artist"],
         "lyrics": row["lyrics"],
         **{field: row[field] for field in CODING_FIELDS},
+        "cluster": cluster,
         "album": media["album"],
         "cover_url": media["cover_url"],
         "artist_image_url": "" if PLACEHOLDER_IMAGE in artist_image else artist_image,
@@ -84,6 +87,8 @@ def main():
     parser = argparse.ArgumentParser(description="Build the frontend song manifest from the coded collection.")
     parser.add_argument("--input", default="collection.csv")
     parser.add_argument("--output", default="frontend/public/data/songs.json")
+    parser.add_argument("--topics", default="results/topic_model/collection_with_topics.csv",
+                        help="DMR topic model output; each song's topic_facet becomes its cluster")
     args = parser.parse_args()
 
     load_dotenv()
@@ -93,6 +98,13 @@ def main():
 
     with open(args.input, newline="", encoding="utf-8-sig") as input_file:
         rows = list(csv.DictReader(input_file))
+
+    clusters = {}
+    if Path(args.topics).exists():
+        with open(args.topics, newline="", encoding="utf-8-sig") as topics_file:
+            for topic_row in csv.DictReader(topics_file):
+                facet = topic_row["topic_facet"]
+                clusters[song_key(topic_row)] = "" if facet in NO_CLUSTER else facet.lower()
 
     output_path = Path(args.output)
     known = {}
@@ -113,7 +125,7 @@ def main():
                 media = empty
             else:
                 print(f"[{index}/{len(rows)}] {row['artist']} - {row['track']}")
-        songs.append(build_song(row, media))
+        songs.append(build_song(row, media, clusters.get(song_key(row), "")))
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(json.dumps(songs, ensure_ascii=False, indent=2), encoding="utf-8")
